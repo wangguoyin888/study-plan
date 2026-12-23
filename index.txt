@@ -1,0 +1,2889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>每日学习计划打卡</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --bg-elevated: #ffffff;
+    --bg-muted: #edf1f7;
+    --bg-hover: #e3eaf4;
+    --border: #e1e7f0;
+    --border-strong: #c8d3e3;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --primary-soft: #eef2ff;
+    --primary-text: #3730a3;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --teal-text: #0f766e;
+    --success: #10b981;
+    --success-soft: #ecfdf5;
+    --success-text: #047857;
+    --warning: #f59e0b;
+    --warning-soft: #fffbeb;
+    --warning-text: #b45309;
+    --purple: #7c3aed;
+    --purple-soft: #f5f3ff;
+    --purple-text: #6d28d9;
+    --danger: #ef4444;
+    --danger-soft: #fef2f2;
+    --danger-text: #b91c1c;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --rose-text: #be123c;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --heat-0: #e8edf4;
+    --heat-1: #bbf7d0;
+    --heat-2: #4ade80;
+    --heat-3: #16a34a;
+    --heat-4: #15803d;
+    --backdrop: rgba(15, 23, 42, 0.44);
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --bg-elevated: #131c31;
+    --bg-muted: #1b2640;
+    --bg-hover: #243252;
+    --border: #25334f;
+    --border-strong: #374a6e;
+    --text: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #8fa1bd;
+    --primary: #6366f1;
+    --primary-hover: #818cf8;
+    --primary-soft: rgba(99, 102, 241, 0.16);
+    --primary-text: #a5b4fc;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(20, 184, 166, 0.15);
+    --teal-text: #5eead4;
+    --success: #34d399;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --success-text: #6ee7b7;
+    --warning: #fbbf24;
+    --warning-soft: rgba(245, 158, 11, 0.14);
+    --warning-text: #fcd34d;
+    --purple: #a78bfa;
+    --purple-soft: rgba(139, 92, 246, 0.16);
+    --purple-text: #c4b5fd;
+    --danger: #f87171;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --danger-text: #fca5a5;
+    --rose: #fb7185;
+    --rose-soft: rgba(244, 63, 94, 0.16);
+    --rose-text: #fda4af;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 48px -12px rgba(0, 0, 0, 0.65);
+    --heat-0: #1e2a45;
+    --heat-1: #064e3b;
+    --heat-2: #047857;
+    --heat-3: #10b981;
+    --heat-4: #34d399;
+    --backdrop: rgba(2, 6, 23, 0.68);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    transition: background-color 0.22s ease, color 0.22s ease;
+    overflow-x: hidden;
+  }
+
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  button { cursor: pointer; border: none; background: none; padding: 0; }
+  button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Storage Warning Banner */
+  .storage-warning {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--warning-soft);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: var(--warning-text);
+    padding: 10px 14px;
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .storage-warning.show { display: flex; }
+
+  .app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px 14px 56px;
+  }
+
+  /* Header */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), #0d9488);
+    color: #fff; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.26);
+  }
+  .brand-text h1 { margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.2; }
+  .brand-text p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .topbar-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+
+  .icon-btn {
+    height: 36px; padding: 0 11px; border-radius: var(--radius-sm);
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    color: var(--text-secondary); display: inline-flex; align-items: center; justify-content: center;
+    gap: 5px; font-size: 13px; font-weight: 500; box-shadow: var(--shadow-sm);
+    transition: background-color 0.15s, border-color 0.15s, transform 0.1s;
+    white-space: nowrap;
+  }
+  .icon-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); color: var(--text); }
+  .icon-btn:active { transform: scale(0.97); }
+  .icon-btn.square { width: 36px; padding: 0; }
+
+  .btn-primary {
+    height: 38px; padding: 0 14px; border-radius: var(--radius-sm);
+    background: var(--primary); color: #fff; display: inline-flex; align-items: center;
+    justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 600;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+    transition: background-color 0.15s, transform 0.1s; white-space: nowrap;
+  }
+  .btn-primary:hover { background: var(--primary-hover); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-success {
+    height: 38px; padding: 0 14px; border-radius: var(--radius-sm);
+    background: var(--success); color: #fff; display: inline-flex; align-items: center;
+    justify-content: center; gap: 6px; font-size: 13.5px; font-weight: 600;
+    transition: opacity 0.15s, transform 0.1s; white-space: nowrap;
+  }
+  .btn-success:hover { opacity: 0.92; }
+  .btn-success:active { transform: scale(0.97); }
+
+  .btn-sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 9px; }
+  .btn-danger {
+    height: 38px; padding: 0 15px; border-radius: var(--radius-sm);
+    background: var(--danger); color: #fff; font-size: 13.5px; font-weight: 600;
+  }
+  .btn-danger:hover { opacity: 0.92; }
+
+  /* Mobile Tabs */
+  .mobile-tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px;
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    padding: 5px; border-radius: 14px; margin-bottom: 14px;
+    position: sticky; top: 8px; z-index: 40; box-shadow: var(--shadow-sm);
+  }
+  .mobile-tab {
+    height: 36px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    color: var(--text-secondary); display: inline-flex; align-items: center;
+    justify-content: center; gap: 4px; transition: all 0.15s ease; white-space: nowrap;
+  }
+  .mobile-tab.active { background: var(--primary-soft); color: var(--primary-text); }
+  .tab-dot {
+    font-size: 10.5px; font-weight: 600; padding: 0 5px; border-radius: 999px;
+    background: var(--bg-muted); color: var(--text-muted); font-variant-numeric: tabular-nums;
+  }
+  .mobile-tab.active .tab-dot { background: rgba(79, 70, 229, 0.14); color: var(--primary-text); }
+  .tab-live-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--success); display: none; animation: pulseDot 1.2s ease-in-out infinite; }
+  .tab-live-dot.active { display: inline-block; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
+
+  /* Layout */
+  .layout-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .col-main, .col-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+  @media (max-width: 919px) {
+    [data-mobile-view="daily"] .panel-timer,
+    [data-mobile-view="daily"] .panel-goals,
+    [data-mobile-view="daily"] .panel-stats { display: none; }
+    [data-mobile-view="timer"] .panel-daily,
+    [data-mobile-view="timer"] .panel-goals,
+    [data-mobile-view="timer"] .panel-stats { display: none; }
+    [data-mobile-view="goals"] .panel-daily,
+    [data-mobile-view="goals"] .panel-timer,
+    [data-mobile-view="goals"] .panel-stats { display: none; }
+    [data-mobile-view="stats"] .panel-daily,
+    [data-mobile-view="stats"] .panel-timer,
+    [data-mobile-view="stats"] .panel-goals { display: none; }
+  }
+  @media (min-width: 920px) {
+    .app-container { padding: 24px 24px 56px; }
+    .mobile-tabs { display: none; }
+    .layout-grid { grid-template-columns: minmax(0, 1.35fr) minmax(356px, 0.95fr); align-items: start; gap: 20px; }
+  }
+
+  .card {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm);
+    transition: background-color 0.22s ease, border-color 0.22s ease;
+  }
+  .card.fixed-accent { border-top: 3px solid var(--primary); }
+  .card.extra-accent { border-top: 3px solid var(--teal); }
+  .card.timer-accent { border-top: 3px solid var(--rose); }
+  .card.weekly-accent { border-top: 3px solid var(--warning); }
+  .card.final-accent { border-top: 3px solid var(--purple); }
+
+  /* Timer Module */
+  .timer-mode-switch { display: inline-flex; background: var(--bg-muted); padding: 3px; border-radius: 10px; gap: 2px; }
+  .timer-mode-btn { padding: 4px 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); transition: all 0.15s; }
+  .timer-mode-btn.active { background: var(--bg-elevated); color: var(--text); box-shadow: var(--shadow-sm); }
+
+  .timer-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+  .subject-pill {
+    flex: 1 1 calc(25% - 6px); min-width: 68px; height: 34px; padding: 0 8px;
+    border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    border: 1.5px solid var(--border); background: var(--bg-muted); color: var(--text-secondary);
+    transition: all 0.15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .subject-pill:hover { background: var(--bg-hover); }
+  .subject-pill.active { border-color: currentColor; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08); }
+
+  .timer-display-box {
+    text-align: center; padding: 18px 12px 14px; border-radius: var(--radius-md);
+    background: var(--bg-muted); margin-bottom: 12px; position: relative;
+  }
+  .timer-clock { font-size: 46px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.08; font-variant-numeric: tabular-nums; color: var(--text); }
+  .timer-status-text { font-size: 12.5px; color: var(--text-muted); margin-top: 6px; }
+  .timer-progress-track { height: 6px; border-radius: 999px; background: var(--border); overflow: hidden; margin-top: 12px; }
+  .timer-progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--rose), var(--primary)); transition: width 0.35s linear; }
+
+  .timer-presets { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .preset-min-btn {
+    padding: 5px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+    background: var(--bg-muted); color: var(--text-secondary); border: 1px solid transparent; transition: all 0.15s;
+  }
+  .preset-min-btn:hover { background: var(--bg-hover); }
+  .preset-min-btn.active { background: var(--rose-soft); color: var(--rose-text); border-color: rgba(225, 29, 72, 0.28); }
+  .custom-min-wrap { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; font-size: 12px; color: var(--text-muted); }
+  .custom-min-input {
+    width: 56px; height: 28px; padding: 0 6px; text-align: center;
+    border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    font-size: 12.5px; font-variant-numeric: tabular-nums;
+  }
+
+  .timer-controls { display: grid; grid-template-columns: 1.2fr 1fr 0.85fr; gap: 8px; }
+  .fullscreen-trigger-btn {
+    width: 100%; height: 36px; margin-top: 8px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--bg-muted);
+    color: var(--text-secondary); font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .fullscreen-trigger-btn:hover { background: var(--bg-hover); color: var(--text); border-color: var(--primary); }
+
+  .timer-logs { margin-top: 12px; padding-top: 11px; border-top: 1px solid var(--border); }
+  .timer-logs-title { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; display: flex; justify-content: space-between; }
+  .timer-log-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 9px; border-radius: 9px; background: var(--bg-muted); font-size: 12.5px; margin-bottom: 5px;
+  }
+  .timer-log-item:last-child { margin-bottom: 0; }
+  .timer-log-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex-wrap: wrap; }
+
+  /* Fullscreen Focus Mode Overlay */
+  .focus-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: max(22px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+    background: radial-gradient(circle at 50% 25%, var(--bg-elevated) 0%, var(--bg) 70%);
+    color: var(--text);
+    transition: background 0.25s ease, color 0.25s ease;
+    overflow-y: auto;
+  }
+  .focus-overlay.open { display: flex; animation: focusFadeIn 0.22s ease; }
+  @keyframes focusFadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .focus-topbar {
+    width: 100%; max-width: 820px; display: flex; align-items: center;
+    justify-content: space-between; gap: 12px;
+  }
+  .focus-center {
+    flex: 1; width: 100%; max-width: 680px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 16px 0;
+  }
+  .focus-subject-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 16px; border-radius: 999px; font-size: 15px; font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .focus-ring-wrap {
+    position: relative;
+    width: min(76vw, 360px);
+    height: min(76vw, 360px);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 22px;
+  }
+  .focus-ring-svg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    transform: rotate(-90deg);
+  }
+  .focus-ring-bg { fill: none; stroke: var(--border); stroke-width: 10; }
+  .focus-ring-progress {
+    fill: none; stroke: var(--primary); stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.35s linear, stroke 0.2s ease;
+  }
+  .focus-clock-inner {
+    position: relative; z-index: 2;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 12px;
+  }
+  .focus-clock {
+    font-size: clamp(46px, 13vw, 78px);
+    font-weight: 800; letter-spacing: 0.02em; line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .focus-mode-label {
+    margin-top: 10px; font-size: 14px; font-weight: 500; color: var(--text-muted);
+  }
+  .focus-controls {
+    width: 100%; max-width: 460px;
+    display: grid; grid-template-columns: 1.3fr 1fr 0.85fr; gap: 10px;
+  }
+  .focus-controls button {
+    height: 48px; font-size: 15px; border-radius: 14px;
+  }
+
+  /* Date Navigator */
+  .date-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .date-nav { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .date-step-btn {
+    width: 36px; height: 36px; border-radius: 10px; background: var(--bg-muted);
+    color: var(--text-secondary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .date-step-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .date-display { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--bg-muted); cursor: pointer; }
+  .date-display:hover { background: var(--bg-hover); }
+  .date-display-text { display: flex; flex-direction: column; line-height: 1.2; }
+  .date-main { font-size: 15px; font-weight: 700; color: var(--text); }
+  .date-sub { font-size: 11.5px; color: var(--text-muted); }
+  .date-input-hidden { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+  .today-pill { padding: 6px 12px; border-radius: 999px; background: var(--primary-soft); color: var(--primary-text); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .today-pill.is-today { background: var(--bg-muted); color: var(--text-muted); cursor: default; }
+
+  /* Stats Grid */
+  .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+  @media (min-width: 540px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+  .stat-box { background: var(--bg-muted); border-radius: var(--radius-md); padding: 11px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .stat-label { font-size: 12px; color: var(--text-muted); }
+  .stat-value { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .stat-value.success { color: var(--success-text); }
+  .stat-value.warning { color: var(--warning-text); }
+  .stat-value.primary { color: var(--primary-text); }
+
+  /* Progress Bar */
+  .progress-wrap { margin-top: 2px; }
+  .progress-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-secondary); margin-bottom: 7px; gap: 8px; flex-wrap: wrap; }
+  .progress-meta strong { color: var(--text); font-variant-numeric: tabular-nums; }
+  .progress-track { width: 100%; height: 9px; border-radius: 999px; background: var(--bg-muted); overflow: hidden; }
+  .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+  .progress-fill.done { background: linear-gradient(90deg, #10b981, #059669); }
+  .progress-fill.weekly { background: linear-gradient(90deg, #f59e0b, #10b981); }
+  .progress-fill.final { background: linear-gradient(90deg, #7c3aed, #10b981); }
+
+  /* Celebration Banner */
+  .celebration-banner {
+    display: none; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px;
+    border-radius: var(--radius-md); background: var(--success-soft);
+    border: 1px solid rgba(16, 185, 129, 0.28); color: var(--success-text);
+  }
+  .celebration-banner.show { display: flex; }
+  .celebration-icon { font-size: 22px; line-height: 1; flex-shrink: 0; }
+  .celebration-text strong { display: block; font-size: 14px; }
+  .celebration-text span { font-size: 12.5px; opacity: 0.92; }
+
+  /* Section Headers */
+  .section-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .section-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex-wrap: wrap; }
+  .section-title { margin: 0; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .module-badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .badge-primary { background: var(--primary-soft); color: var(--primary-text); }
+  .badge-teal { background: var(--teal-soft); color: var(--teal-text); }
+  .badge-warning { background: var(--warning-soft); color: var(--warning-text); }
+  .badge-purple { background: var(--purple-soft); color: var(--purple-text); }
+  .badge-rose { background: var(--rose-soft); color: var(--rose-text); }
+  .module-sub { margin: -6px 0 12px; font-size: 12px; color: var(--text-muted); }
+  .quick-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .chip-btn {
+    height: 32px; padding: 0 11px; border-radius: 999px; background: var(--bg-muted);
+    border: 1px solid transparent; color: var(--text-secondary); font-size: 12.5px; font-weight: 500;
+    display: inline-flex; align-items: center; gap: 5px; transition: background-color 0.15s, color 0.15s; white-space: nowrap;
+  }
+  .chip-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .chip-btn.accent { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; }
+  .chip-btn.teal { background: var(--teal-soft); color: var(--teal-text); font-weight: 600; }
+  .chip-btn.warning { background: var(--warning-soft); color: var(--warning-text); font-weight: 600; }
+  .chip-btn.purple { background: var(--purple-soft); color: var(--purple-text); font-weight: 600; }
+
+  /* Filters */
+  .filters-card { padding: 12px 16px; }
+  .filters-bar { display: flex; flex-direction: column; gap: 8px; }
+  .filter-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .filter-label { font-size: 12px; color: var(--text-muted); margin-right: 2px; flex-shrink: 0; }
+  .filter-pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500;
+    color: var(--text-secondary); background: var(--bg-muted); border: 1px solid transparent; white-space: nowrap;
+  }
+  .filter-pill:hover { background: var(--bg-hover); color: var(--text); }
+  .filter-pill.active { background: var(--primary-soft); color: var(--primary-text); border-color: rgba(79, 70, 229, 0.25); font-weight: 600; }
+
+  /* Task List Items */
+  .task-list { display: flex; flex-direction: column; gap: 9px; }
+  .task-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 8px 10px 14px;
+    border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-elevated);
+    transition: border-color 0.18s, background-color 0.18s, box-shadow 0.18s;
+  }
+  .task-item:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); }
+  .task-item.completed { background: var(--bg-muted); border-color: transparent; }
+  .task-body { flex: 1; min-width: 0; cursor: pointer; padding: 2px 0; }
+  .task-title { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--text); word-break: break-word; line-height: 1.38; }
+  .task-item.completed .task-title { color: var(--text-muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .task-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+
+  .cat-tag {
+    display: inline-flex; align-items: center; padding: 1.5px 8px;
+    border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1.4; white-space: nowrap;
+  }
+  .meta-item { display: inline-flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+  .deadline-tag { display: inline-flex; align-items: center; gap: 3px; padding: 1.5px 7px; border-radius: 999px; font-size: 11.5px; font-weight: 600; background: var(--bg-muted); color: var(--text-secondary); }
+  .deadline-tag.urgent { background: var(--warning-soft); color: var(--warning-text); }
+  .deadline-tag.overdue { background: var(--danger-soft); color: var(--danger-text); }
+
+  .task-right { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+  .task-action-btn { width: 32px; height: 32px; border-radius: 8px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+  .task-action-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .task-action-btn.delete:hover { background: var(--danger-soft); color: var(--danger-text); }
+
+  .check-btn { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .check-btn:hover { background: var(--success-soft); }
+  .check-box-visual {
+    width: 26px; height: 26px; border-radius: 8px; border: 2px solid var(--border-strong);
+    background: var(--bg-elevated); color: #fff; display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .check-btn:hover .check-box-visual { border-color: var(--success); }
+  .task-item.completed .check-box-visual { background: var(--success); border-color: var(--success); transform: scale(1.04); }
+
+  /* Week Switcher */
+  .week-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 10px; border-radius: 12px; background: var(--bg-muted); margin-bottom: 12px; }
+  .week-range { font-size: 13px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .week-step { width: 30px; height: 30px; border-radius: 8px; color: var(--text-secondary); display: flex; align-items: center; justify-content: center; }
+  .week-step:hover { background: var(--bg-hover); color: var(--text); }
+  .mini-progress { margin-bottom: 12px; }
+  .mini-progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); margin-bottom: 5px; font-variant-numeric: tabular-nums; }
+
+  .empty-state { text-align: center; padding: 18px 12px; color: var(--text-muted); font-size: 13px; background: var(--bg-muted); border-radius: var(--radius-md); }
+  .empty-state p { margin: 0; }
+
+  /* Heatmap */
+  .heatmap-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+  .heatmap-legend { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--text-muted); }
+  .legend-cell { width: 11px; height: 11px; border-radius: 3px; }
+  .heatmap-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 8px; }
+  .heatmap-weekday { text-align: center; font-size: 11px; color: var(--text-muted); padding-bottom: 2px; }
+  .heat-cell {
+    aspect-ratio: 1 / 1; border-radius: 7px; background: var(--heat-0);
+    display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600;
+    color: var(--text-secondary); position: relative; cursor: pointer; border: 2px solid transparent; font-variant-numeric: tabular-nums;
+  }
+  .heat-cell:hover { transform: scale(1.07); z-index: 2; }
+  .heat-cell.level-1 { background: var(--heat-1); color: #064e3b; }
+  .heat-cell.level-2 { background: var(--heat-2); color: #052e16; }
+  .heat-cell.level-3 { background: var(--heat-3); color: #ffffff; }
+  .heat-cell.level-4 { background: var(--heat-4); color: #ffffff; }
+  [data-theme="dark"] .heat-cell.level-1 { color: #a7f3d0; }
+  [data-theme="dark"] .heat-cell.level-2 { color: #ecfdf5; }
+  [data-theme="dark"] .heat-cell.level-3 { color: #052e16; }
+  [data-theme="dark"] .heat-cell.level-4 { color: #022c22; }
+  .heat-cell.is-selected { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-soft); }
+  .heat-cell.is-today::after { content: ""; position: absolute; bottom: 2px; width: 4px; height: 4px; border-radius: 999px; background: currentColor; opacity: 0.78; }
+  .heat-detail { font-size: 12.5px; color: var(--text-secondary); background: var(--bg-muted); padding: 8px 11px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+  /* Category Breakdown */
+  .cat-breakdown { display: flex; flex-direction: column; gap: 11px; }
+  .cat-bar-row { display: flex; flex-direction: column; gap: 5px; }
+  .cat-bar-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--text-secondary); gap: 6px; }
+  .cat-bar-meta-left { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .cat-bar-track { height: 8px; border-radius: 999px; background: var(--bg-muted); overflow: hidden; }
+  .cat-bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+  /* Backup & Share Hint */
+  .backup-hint { font-size: 12.5px; color: var(--text-muted); margin: 0 0 11px; line-height: 1.55; }
+  .backup-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .save-status-line { font-size: 11.5px; color: var(--text-muted); margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+  .share-tip-banner {
+    margin-top: 18px; padding: 13px 16px; border-radius: var(--radius-md);
+    background: var(--primary-soft); border: 1px solid rgba(79, 70, 229, 0.2);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .share-tip-banner strong { color: var(--primary-text); }
+  .share-tip-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  /* Subject Manager Rows */
+  .subject-manager-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .subject-row {
+    display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+    border-radius: 12px; border: 1px solid var(--border); background: var(--bg);
+  }
+  .subject-color-input {
+    width: 30px; height: 30px; padding: 0; border: none; border-radius: 8px;
+    background: transparent; cursor: pointer; flex-shrink: 0;
+  }
+  .subject-name-input {
+    flex: 1; min-width: 0; height: 34px; padding: 0 10px;
+    border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-elevated);
+    font-size: 14px; font-weight: 600;
+  }
+  .color-swatches { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+  .color-swatch {
+    width: 24px; height: 24px; border-radius: 999px; border: 2px solid transparent;
+    transition: transform 0.12s;
+  }
+  .color-swatch:hover { transform: scale(1.12); }
+  .color-swatch.active { border-color: var(--text); transform: scale(1.12); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: var(--backdrop); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+    z-index: 400; opacity: 0; transition: opacity 0.2s ease;
+  }
+  .modal-backdrop.open { display: flex; opacity: 1; }
+  .modal {
+    width: 100%; max-width: 490px; max-height: 90vh; overflow-y: auto;
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 20px;
+    padding: 20px; box-shadow: var(--shadow-lg); transform: translateY(10px) scale(0.98);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-header h2 { margin: 0; font-size: 17px; font-weight: 700; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin-bottom: 6px; }
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: 9px 12px; border-radius: 10px;
+    border: 1px solid var(--border-strong); background: var(--bg); color: var(--text);
+  }
+  .form-input, .form-select { height: 40px; padding: 0 12px; }
+  .form-textarea { min-height: 100px; resize: vertical; font-size: 13px; line-height: 1.5; }
+  .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-error { font-size: 12.5px; color: var(--danger-text); margin-top: 6px; display: none; }
+  .form-error.show { display: block; }
+
+  .preset-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .preset-tag { padding: 4px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: var(--bg-muted); color: var(--text-secondary); }
+  .preset-tag:hover { background: var(--bg-hover); color: var(--text); }
+
+  .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+
+  .share-box { padding: 13px; border-radius: 14px; background: var(--bg-muted); margin-bottom: 12px; }
+  .share-box h3 { margin: 0 0 6px; font-size: 14px; font-weight: 700; color: var(--text); }
+  .share-box p { margin: 0 0 10px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+  .share-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .template-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .template-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+  .template-info { min-width: 0; }
+  .template-title { font-size: 14px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .template-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Toast */
+  .toast-container {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    z-index: 500; display: flex; flex-direction: column; gap: 8px;
+    pointer-events: none; max-width: calc(100vw - 32px);
+  }
+  .toast {
+    background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 999px;
+    font-size: 13px; font-weight: 500; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    animation: toastIn 0.22s ease; text-align: center;
+  }
+  [data-theme="dark"] .toast { background: #f1f5f9; color: #0f172a; }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  #confettiCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 450; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 540px) {
+    .brand-text p { display: none; }
+    .card { padding: 15px 14px; }
+    .stat-value { font-size: 17.5px; }
+    .task-item { padding: 9px 6px 9px 12px; gap: 6px; }
+    .mobile-tab { font-size: 12px; padding: 0 2px; }
+    .btn-label-hide-xs { display: none; }
+  }
+</style>
+</head>
+<body data-mobile-view="daily">
+<canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+<div class="app-container">
+  <!-- Storage Health Warning -->
+  <div class="storage-warning" id="storageWarningBanner" role="alert">
+    <span id="storageWarningText">⚠️ 当前浏览器可能处于无痕模式或内置浏览器中，退出后记录可能会被清空。建议改用系统 Chrome / Safari / Edge 打开，并定期导出备份。</span>
+    <button type="button" class="icon-btn btn-sm" id="warningExportBtn">立即导出备份</button>
+  </div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>每日学习计划打卡</h1>
+        <p id="brandSubjectsSubtitle">语文 · 高数 · 英语 · 计算机</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="openSubjectsModalBtn" title="自定义科目名称与颜色">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+          <line x1="7" y1="7" x2="7.01" y2="7"></line>
+        </svg>
+        <span>科目管理</span>
+      </button>
+      <button type="button" class="icon-btn" id="openShareModalBtn" title="导出模板文件或复制分享说明">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        <span class="btn-label-hide-xs">分享 / 模板</span>
+      </button>
+      <button type="button" class="icon-btn square" id="themeToggle" title="切换浅色/深色模式" aria-label="切换浅色/深色模式">
+        <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile 4-Tab Switcher -->
+  <nav class="mobile-tabs" aria-label="模块切换">
+    <button type="button" class="mobile-tab active" data-mobile-tab="daily">
+      今日 <span class="tab-dot" id="tabDailyCount">0/0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-mobile-tab="timer">
+      计时 <span class="tab-live-dot" id="tabTimerLiveDot"></span>
+    </button>
+    <button type="button" class="mobile-tab" data-mobile-tab="goals">
+      目标 <span class="tab-dot" id="tabGoalsCount">0/0</span>
+    </button>
+    <button type="button" class="mobile-tab" data-mobile-tab="stats">
+      统计
+    </button>
+  </nav>
+
+  <main class="layout-grid">
+    <!-- Left Column -->
+    <div class="col-main">
+      <!-- Date & Daily Progress Overview -->
+      <section class="card panel-daily" aria-label="日期与当日统计">
+        <div class="date-bar">
+          <div class="date-nav">
+            <button type="button" class="date-step-btn" id="prevDayBtn" title="前一天" aria-label="前一天">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <label class="date-display" title="点击选择指定日期">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              <div class="date-display-text">
+                <span class="date-main" id="dateMainText">--</span>
+                <span class="date-sub" id="dateSubText">--</span>
+              </div>
+              <input type="date" class="date-input-hidden" id="datePicker" aria-label="选择日期">
+            </label>
+            <button type="button" class="date-step-btn" id="nextDayBtn" title="后一天" aria-label="后一天">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
+          </div>
+          <button type="button" class="today-pill" id="goTodayBtn">回到今天</button>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><span class="stat-label">当日完成</span><span class="stat-value primary" id="statCompleted">0 / 0</span></div>
+          <div class="stat-box"><span class="stat-label">完成率</span><span class="stat-value success" id="statPercent">0%</span></div>
+          <div class="stat-box"><span class="stat-label">累计时长</span><span class="stat-value" id="statDuration">0 分钟</span></div>
+          <div class="stat-box"><span class="stat-label">连续打卡</span><span class="stat-value warning" id="statStreak">0 天</span></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressHint">固定 0/0 · 附加 0/0</span>
+            <strong id="progressPlanSummary">计划 0 分钟</strong>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="celebration-banner" id="celebrationBanner" role="status">
+          <div class="celebration-icon">🎉</div>
+          <div class="celebration-text">
+            <strong>太棒了，当日计划已全部完成！</strong>
+            <span>固定习惯与附加任务都已打卡，记得好好休息。</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters Card -->
+      <section class="card filters-card panel-daily" aria-label="任务筛选">
+        <div class="filters-bar">
+          <div class="filter-row" id="statusFilterRow">
+            <span class="filter-label">状态</span>
+            <button type="button" class="filter-pill active" data-status="all">全部</button>
+            <button type="button" class="filter-pill" data-status="pending">未完成</button>
+            <button type="button" class="filter-pill" data-status="completed">已完成</button>
+          </div>
+          <div class="filter-row" id="categoryFilterRow"></div>
+        </div>
+      </section>
+
+      <!-- Module 1: 每日固定任务 -->
+      <section class="card fixed-accent panel-daily" aria-label="每日固定任务">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">每日固定任务</h2>
+            <span class="module-badge badge-primary" id="fixedCountBadge">0 / 0</span>
+          </div>
+          <button type="button" class="chip-btn accent" id="addFixedBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            新增固定任务
+          </button>
+        </div>
+        <p class="module-sub">每天自动出现、换日期不消失；勾选状态按日期独立保存。</p>
+        <div class="task-list" id="fixedTaskList"></div>
+      </section>
+
+      <!-- Module 2: 每日附加任务 -->
+      <section class="card extra-accent panel-daily" aria-label="每日附加任务">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title" id="extraSectionTitle">每日附加任务</h2>
+            <span class="module-badge badge-teal" id="extraCountBadge">0 / 0</span>
+          </div>
+          <div class="quick-actions">
+            <button type="button" class="chip-btn" id="copyIncompleteBtn" title="复制未完成的附加任务到今天">
+              <svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copyIncompleteLabel">复制昨日未完成</span>
+            </button>
+            <button type="button" class="chip-btn" id="openTemplatesBtn">常用计划</button>
+            <button type="button" class="chip-btn teal" id="addExtraBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              添加附加任务
+            </button>
+          </div>
+        </div>
+        <p class="module-sub">仅在当前选中日期显示的临时学习任务，与固定习惯互不干扰。</p>
+        <div class="task-list" id="extraTaskList"></div>
+      </section>
+    </div>
+
+    <!-- Right Column -->
+    <aside class="col-side">
+      <!-- Study Timer Module -->
+      <section class="card timer-accent panel-timer" aria-label="专注计时模块">
+        <div class="section-header" style="margin-bottom: 10px;">
+          <div class="section-title-group">
+            <h2 class="section-title">专注计时</h2>
+            <span class="module-badge badge-rose" id="timerBadge">待开始</span>
+          </div>
+          <div class="timer-mode-switch" role="tablist" aria-label="计时模式">
+            <button type="button" class="timer-mode-btn active" data-timer-mode="countdown">倒计时</button>
+            <button type="button" class="timer-mode-btn" data-timer-mode="stopwatch">正计时</button>
+          </div>
+        </div>
+
+        <div class="timer-subjects" id="timerSubjectRow" aria-label="选择计时科目"></div>
+
+        <div class="timer-display-box">
+          <div class="timer-clock" id="timerClock">25:00</div>
+          <div class="timer-status-text" id="timerStatusText">选择科目后点击开始，结束或手动保存将累加至今日统计</div>
+          <div class="timer-progress-track">
+            <div class="timer-progress-fill" id="timerProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="timer-presets" id="timerPresetsRow">
+          <button type="button" class="preset-min-btn active" data-min="25">25 分钟</button>
+          <button type="button" class="preset-min-btn" data-min="45">45 分钟</button>
+          <button type="button" class="preset-min-btn" data-min="60">60 分钟</button>
+          <div class="custom-min-wrap">
+            <input type="number" class="custom-min-input" id="customMinInput" min="1" max="240" step="1" value="25" aria-label="自定义分钟">
+            <span>分</span>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button type="button" class="btn-primary" id="timerStartPauseBtn">开始</button>
+          <button type="button" class="btn-success" id="timerSaveBtn">保存记录</button>
+          <button type="button" class="icon-btn" id="timerResetBtn">重置</button>
+        </div>
+
+        <button type="button" class="fullscreen-trigger-btn" id="enterFocusModeBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          全屏专注模式
+        </button>
+
+        <div class="timer-logs">
+          <div class="timer-logs-title">
+            <span id="timerLogsTitle">今日计时记录</span>
+            <span id="timerLogsTotal">0 分钟</span>
+          </div>
+          <div id="timerLogsList"></div>
+        </div>
+      </section>
+
+      <!-- Module 3A: 周任务 -->
+      <section class="card weekly-accent panel-goals" aria-label="周任务">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">周任务</h2>
+            <span class="module-badge badge-warning" id="weeklyCountBadge">0 / 0</span>
+          </div>
+          <button type="button" class="chip-btn warning" id="addWeeklyBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            添加周任务
+          </button>
+        </div>
+        <div class="week-bar">
+          <button type="button" class="week-step" id="prevWeekBtn" title="上一周" aria-label="上一周">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <span class="week-range" id="weekRangeText">--</span>
+          <button type="button" class="week-step" id="nextWeekBtn" title="下一周" aria-label="下一周">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <div class="mini-progress">
+          <div class="mini-progress-meta">
+            <span id="weekLabelHint">本周进度</span>
+            <strong id="weekPercentText">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill weekly" id="weekProgressFill"></div></div>
+        </div>
+        <div class="task-list" id="weeklyTaskList"></div>
+      </section>
+
+      <!-- Module 3B: 最终任务 / 阶段目标 -->
+      <section class="card final-accent panel-goals" aria-label="最终任务与阶段目标">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">最终任务 / 阶段目标</h2>
+            <span class="module-badge badge-purple" id="finalCountBadge">0 / 0</span>
+          </div>
+          <button type="button" class="chip-btn purple" id="addFinalBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            添加目标
+          </button>
+        </div>
+        <div class="mini-progress">
+          <div class="mini-progress-meta">
+            <span>整体目标达成率</span>
+            <strong id="finalPercentText">0%</strong>
+          </div>
+          <div class="progress-track"><div class="progress-fill final" id="finalProgressFill"></div></div>
+        </div>
+        <div class="task-list" id="finalGoalList"></div>
+      </section>
+
+      <!-- Heatmap Card -->
+      <section class="card panel-stats" aria-label="近期打卡日历">
+        <div class="heatmap-header">
+          <h2 class="section-title">最近 35 天打卡</h2>
+          <div class="heatmap-legend" aria-hidden="true">
+            <span>少</span>
+            <span class="legend-cell" style="background: var(--heat-0);"></span>
+            <span class="legend-cell" style="background: var(--heat-1);"></span>
+            <span class="legend-cell" style="background: var(--heat-2);"></span>
+            <span class="legend-cell" style="background: var(--heat-3);"></span>
+            <span class="legend-cell" style="background: var(--heat-4);"></span>
+            <span>多</span>
+          </div>
+        </div>
+        <div class="heatmap-grid" id="heatmapWeekdays"></div>
+        <div class="heatmap-grid" id="heatmapGrid"></div>
+        <div class="heat-detail">
+          <span id="heatDetailDate">--</span>
+          <strong id="heatDetailStat">无打卡记录</strong>
+        </div>
+      </section>
+
+      <!-- Dynamic Subject Time Breakdown -->
+      <section class="card panel-stats" aria-label="各科学习时长统计">
+        <div class="section-header" style="margin-bottom: 10px;">
+          <h2 class="section-title">各科时长统计</h2>
+          <span style="font-size:11.5px;color:var(--text-muted);">任务完成 + 计时</span>
+        </div>
+        <div class="cat-breakdown" id="catBreakdown"></div>
+      </section>
+
+      <!-- Personal Backup Card -->
+      <section class="card panel-stats" aria-label="个人数据备份与恢复">
+        <div class="section-header" style="margin-bottom: 6px;">
+          <h2 class="section-title">个人数据备份</h2>
+        </div>
+        <p class="backup-hint">每次操作都会立即自动写入浏览器本地存储，并保留最近快照防丢失。建议定期导出 .json 备份文件以防清理浏览器缓存。</p>
+        <div class="backup-actions">
+          <button type="button" class="icon-btn" id="exportJsonBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            导出完整备份
+          </button>
+          <label class="icon-btn" style="cursor:pointer;">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            导入备份
+            <input type="file" id="importJsonInput" accept="application/json,.json" class="sr-only">
+          </label>
+        </div>
+        <div class="save-status-line">
+          <span id="lastSavedText">本地自动保存已开启</span>
+          <span id="persistStatusText"></span>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <!-- Share Tip -->
+  <div class="share-tip-banner" id="shareTipBanner">
+    <div>
+      <strong>首次使用 / 分享给朋友：</strong>本工具为单文件零依赖网页，双击即可使用；也可以把此 HTML 文件放到 GitHub Pages 等免费静态托管上生成在线网址，手机、平板、电脑点链接就能打开。
+    </div>
+    <div class="share-tip-actions">
+      <button type="button" class="chip-btn accent" id="tipOpenShareBtn">分享 / 下载模板</button>
+      <button type="button" class="chip-btn" id="dismissTipBtn">不再提示</button>
+    </div>
+  </div>
+</div>
+
+<!-- Fullscreen Focus Mode Overlay -->
+<div class="focus-overlay" id="focusOverlay" role="dialog" aria-modal="true" aria-label="全屏专注模式">
+  <div class="focus-topbar">
+    <span style="font-size:14px;font-weight:600;color:var(--text-muted);" id="focusTopLabel">沉浸专注模式</span>
+    <div style="display:flex;gap:8px;">
+      <button type="button" class="icon-btn square" id="focusThemeToggle" title="切换浅色/深色模式" aria-label="切换浅色/深色模式">
+        <svg id="focusThemeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+      </button>
+      <button type="button" class="icon-btn" id="exitFocusModeBtn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 14 10 14 10 20"></polyline><polyline points="20 10 14 10 14 4"></polyline>
+          <line x1="14" y1="10" x2="21" y2="3"></line><line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+        退出全屏
+      </button>
+    </div>
+  </div>
+
+  <div class="focus-center">
+    <div class="focus-subject-badge" id="focusSubjectBadge">高数</div>
+    <div class="focus-ring-wrap">
+      <svg class="focus-ring-svg" viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="focus-ring-bg" cx="120" cy="120" r="106"></circle>
+        <circle class="focus-ring-progress" id="focusRingProgress" cx="120" cy="120" r="106" stroke-dasharray="666.02" stroke-dashoffset="0"></circle>
+      </svg>
+      <div class="focus-clock-inner">
+        <div class="focus-clock" id="focusClock">25:00</div>
+        <div class="focus-mode-label" id="focusModeLabel">倒计时 · 待开始</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="focus-controls">
+    <button type="button" class="btn-primary" id="focusStartPauseBtn">开始</button>
+    <button type="button" class="btn-success" id="focusSaveBtn">保存记录</button>
+    <button type="button" class="icon-btn" id="focusResetBtn">重置</button>
+  </div>
+</div>
+
+<!-- Task Create/Edit Modal (novalidate so hidden fields NEVER block submission!) -->
+<div class="modal-backdrop" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="taskModalTitle">添加任务</h2>
+      <button type="button" class="task-action-btn" data-close-modal="taskModal" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <form id="taskForm" novalidate>
+      <input type="hidden" id="modalScope">
+      <input type="hidden" id="editingTaskId">
+      <div class="form-group">
+        <label class="form-label" for="taskTitleInput">标题 *</label>
+        <input class="form-input" id="taskTitleInput" type="text" placeholder="输入清晰可执行的学习任务或目标" maxlength="100">
+        <div class="form-error" id="taskTitleError">请填写任务标题后再保存</div>
+      </div>
+      <div class="form-row-2" id="catDurRow">
+        <div class="form-group">
+          <label class="form-label" for="taskCategoryInput">科目分类</label>
+          <select class="form-select" id="taskCategoryInput"></select>
+        </div>
+        <div class="form-group" id="durationFieldGroup">
+          <label class="form-label" for="taskDurationInput">计划时长（分钟）</label>
+          <input class="form-input" id="taskDurationInput" type="number" min="1" max="600" step="1" value="30">
+        </div>
+      </div>
+      <div class="form-group" style="margin-top:-6px;">
+        <div class="preset-tags" id="presetCategoryTags"></div>
+      </div>
+      <div class="form-group" id="timeRangeFieldGroup">
+        <label class="form-label" for="taskTimeRangeInput">时间段（可选）</label>
+        <input class="form-input" id="taskTimeRangeInput" type="text" placeholder="例如：08:30 - 09:00" maxlength="32">
+      </div>
+      <div class="form-group hidden" id="deadlineFieldGroup">
+        <label class="form-label" for="taskDeadlineInput">目标截止日期（可选）</label>
+        <input class="form-input" id="taskDeadlineInput" type="date">
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="icon-btn" data-close-modal="taskModal">取消</button>
+        <button type="submit" class="btn-primary" id="saveTaskSubmitBtn">保存</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Subject Manager Modal (Custom Subjects) -->
+<div class="modal-backdrop" id="subjectsModal" role="dialog" aria-modal="true" aria-labelledby="subjectsModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="subjectsModalTitle">自定义科目管理</h2>
+      <button type="button" class="task-action-btn" data-close-modal="subjectsModal" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <p class="backup-hint">重命名科目后，所有任务、计时记录和统计都会自动同步更新。修改颜色立即生效。</p>
+    <div class="subject-manager-list" id="subjectManagerList"></div>
+
+    <div class="share-box" style="margin-bottom:0;">
+      <h3>新增科目</h3>
+      <form id="addSubjectForm" novalidate>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input class="form-input" id="newSubjectNameInput" type="text" placeholder="例如：政治 / 健身 / 编程" maxlength="12" style="flex:1;height:36px;">
+          <button type="submit" class="btn-primary btn-sm">添加</button>
+        </div>
+        <div class="color-swatches" id="newSubjectSwatches"></div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-primary" data-close-modal="subjectsModal">完成</button>
+    </div>
+  </div>
+</div>
+
+<!-- Share & Template Export Modal -->
+<div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="shareModalTitle">分享与模板下载</h2>
+      <button type="button" class="task-action-btn" data-close-modal="shareModal" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <div class="share-box">
+      <h3>1. 下载模板文件（.json）</h3>
+      <p><strong>说明：</strong>本地单文件没有固定在线网址，以下按钮会<strong>下载 .json 文件</strong>到你的设备（不会往剪切板复制链接），且自动去除个人打卡与计时记录。</p>
+      <div class="share-btn-row">
+        <button type="button" class="btn-primary btn-sm" id="exportTemplateJsonBtn">下载当前计划模板 (.json)</button>
+        <button type="button" class="icon-btn btn-sm" id="exportBlankTemplateBtn">下载空白模板 (.json)</button>
+        <label class="icon-btn btn-sm" style="cursor:pointer;">
+          导入他人模板 (.json)
+          <input type="file" id="importTemplateInput" accept="application/json,.json" class="sr-only">
+        </label>
+      </div>
+    </div>
+    <div class="share-box">
+      <h3>2. 复制分享说明文本</h3>
+      <textarea class="form-textarea" id="shareMessageBox" readonly>这是一个单文件零依赖的「每日学习计划打卡」网页（支持自定义科目、每日固定/附加任务、周任务、阶段目标及全屏专注计时）：
+1. 直接用手机/平板/电脑浏览器打开即可使用，数据自动保存在本地浏览器。
+2. 如需导入我的计划框架，打开网页后点击右上角「分享 / 模板」→「导入他人模板 (.json)」，选择我发给你的模板文件即可。</textarea>
+      <div class="share-btn-row" style="margin-top:8px;">
+        <button type="button" class="btn-primary btn-sm" id="copyShareMsgBtn">复制分享说明文本</button>
+      </div>
+    </div>
+    <div class="share-box" style="margin-bottom:0;">
+      <h3>3. 在线访问提示</h3>
+      <p style="margin-bottom:0;">将最新版 HTML 以 <code>index.html</code> 上传到 <strong>GitHub Pages</strong> 等免费静态托管平台即可生成在线网址，手机、平板、电脑点链接就能使用。</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn-primary" data-close-modal="shareModal">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manual Copy Fallback Modal -->
+<div class="modal-backdrop" id="manualCopyModal" role="dialog" aria-modal="true" aria-labelledby="manualCopyTitle">
+  <div class="modal" style="max-width: 440px;">
+    <div class="modal-header">
+      <h2 id="manualCopyTitle">请手动复制以下文本</h2>
+      <button type="button" class="task-action-btn" data-close-modal="manualCopyModal" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <p class="backup-hint">当前浏览环境限制了自动写入剪切板，请长按或按 Ctrl+C / ⌘+C 手动复制下面已全选的内容：</p>
+    <textarea class="form-textarea" id="manualCopyTextarea" readonly style="min-height:130px;"></textarea>
+    <div class="modal-footer">
+      <button type="button" class="btn-primary" data-close-modal="manualCopyModal">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- Quick Templates Modal -->
+<div class="modal-backdrop" id="templatesModal" role="dialog" aria-modal="true" aria-labelledby="templatesModalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="templatesModalTitle">常用附加计划</h2>
+      <button type="button" class="task-action-btn" data-close-modal="templatesModal" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <p class="backup-hint">点击即可将常用任务加入到当前日期的「每日附加任务」中。</p>
+    <div class="template-list" id="templateList"></div>
+    <div class="modal-footer">
+      <button type="button" class="icon-btn" id="saveTodayAsTemplateBtn">保存当前未完成为常用</button>
+      <button type="button" class="btn-primary" id="applyAllTemplatesBtn">全部加入今天</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+  <div class="modal" style="max-width: 390px;">
+    <div class="modal-header">
+      <h2 id="confirmModalTitle">确认操作</h2>
+      <button type="button" class="task-action-btn" data-close-modal="confirmModal" aria-label="关闭">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+    <p id="confirmModalMessage" style="margin:0 0 18px; font-size:14px; color:var(--text-secondary); line-height:1.55;"></p>
+    <div class="modal-footer">
+      <button type="button" class="icon-btn" data-close-modal="confirmModal">取消</button>
+      <button type="button" class="btn-danger" id="confirmActionBtn">确定</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY_V4 = 'study_checkin_app_v4';
+  const STORAGE_KEY_BACKUP = 'study_checkin_app_snapshot_latest';
+  const STORAGE_KEY_V3 = 'study_checkin_app_v3';
+  const STORAGE_KEY_V2 = 'study_checkin_app_v2';
+  const STORAGE_KEY_V1 = 'study_checkin_app_v1';
+
+  const WEEKDAYS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
+  const HEAT_WEEKDAYS = ['一', '二', '三', '四', '五', '六', '日'];
+  const SWATCH_COLORS = [
+    '#e11d48', '#4f46e5', '#2563eb', '#0d9488',
+    '#059669', '#d97706', '#7c3aed', '#db2777',
+    '#ea580c', '#475569'
+  ];
+  const RING_CIRCUMFERENCE = 2 * Math.PI * 106; // 666.02
+
+  function getDefaultSubjects() {
+    return [
+      { id: 'sub_yw', name: '语文', color: '#e11d48' },
+      { id: 'sub_gs', name: '高数', color: '#4f46e5' },
+      { id: 'sub_yy', name: '英语', color: '#2563eb' },
+      { id: 'sub_jsj', name: '计算机', color: '#0d9488' }
+    ];
+  }
+
+  function hexToRgba(hex, alpha) {
+    const clean = String(hex || '#4f46e5').replace('#', '');
+    const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean.padEnd(6, '0').slice(0, 6);
+    const num = parseInt(full, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+  }
+
+  function getSubjectColor(name) {
+    const found = state.subjects.find(s => s.name === name);
+    if (found && found.color) return found.color;
+    let hash = 0;
+    const s = String(name || '其他');
+    for (let i = 0; i < s.length; i++) hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+    return SWATCH_COLORS[hash % SWATCH_COLORS.length];
+  }
+
+  function getCategoryStyle(category) {
+    const color = getSubjectColor(category);
+    return {
+      bar: color,
+      bg: hexToRgba(color, 0.13),
+      text: color,
+      darkBg: hexToRgba(color, 0.24),
+      darkText: '#f1f5f9'
+    };
+  }
+
+  function migrateLegacyName(cat) {
+    const c = String(cat || '').trim();
+    if (!c) return '高数';
+    if (c === '专业课' || c === '数学' || c === '复盘') return '高数';
+    if (c === '阅读' || c === '写作') return '语文';
+    if (c === '编程' || c === '电脑' || c === 'Office') return '计算机';
+    return c;
+  }
+
+  // Strictly Local Timezone Date Helpers (Never UTC toISOString().slice(0,10)!)
+  function formatDateLocal(d) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  function parseDateLocal(str) {
+    const parts = String(str || '').split('-').map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return new Date();
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+
+  function addDays(dateStr, delta) {
+    const d = parseDateLocal(dateStr);
+    d.setDate(d.getDate() + delta);
+    return formatDateLocal(d);
+  }
+
+  function getTodayStr() {
+    return formatDateLocal(new Date());
+  }
+
+  function getWeekStartStr(dateStr) {
+    const d = parseDateLocal(dateStr);
+    const day = d.getDay();
+    d.setDate(d.getDate() + (day === 0 ? -6 : 1 - day));
+    return formatDateLocal(d);
+  }
+
+  function formatShortMD(dateStr) {
+    const d = parseDateLocal(dateStr);
+    return `${d.getMonth() + 1}月${d.getDate()}日`;
+  }
+
+  function diffDays(fromStr, toStr) {
+    return Math.round((parseDateLocal(toStr).getTime() - parseDateLocal(fromStr).getTime()) / 86400000);
+  }
+
+  function generateId(prefix) {
+    return (prefix || 't') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function formatDuration(mins) {
+    const m = Math.max(0, Math.round(Number(mins) || 0));
+    if (m < 60) return `${m} 分钟`;
+    const h = Math.floor(m / 60);
+    const rem = m % 60;
+    return rem === 0 ? `${h} 小时` : `${h}小时${rem}分`;
+  }
+
+  function formatClock(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const mm = String(m).padStart(2, '0');
+    const ss = String(s).padStart(2, '0');
+    return h > 0 ? `${String(h).padStart(2, '0')}:${mm}:${ss}` : `${mm}:${ss}`;
+  }
+
+  function getDefaultTemplates() {
+    return [
+      { id: 'tpl_1', title: '高数错题整理与公式复习', category: '高数', duration: 40, timeRange: '' },
+      { id: 'tpl_2', title: '语文文言文实词与阅读训练', category: '语文', duration: 30, timeRange: '' },
+      { id: 'tpl_3', title: '英语阅读精读 2 篇', category: '英语', duration: 40, timeRange: '' },
+      { id: 'tpl_4', title: '计算机选择题与操作练习', category: '计算机', duration: 35, timeRange: '' }
+    ];
+  }
+
+  function getDefaultTimerState() {
+    return {
+      mode: 'countdown',
+      subject: '高数',
+      countdownMinutes: 25,
+      running: false,
+      startedAt: null,
+      accumulatedMs: 0
+    };
+  }
+
+  function getInitialState() {
+    const today = getTodayStr();
+    const thisWeek = getWeekStartStr(today);
+    const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    return {
+      theme: systemDark ? 'dark' : 'light',
+      hideShareTip: false,
+      subjects: getDefaultSubjects(),
+      fixedTasks: [
+        { id: generateId('fx'), title: '英语核心词汇背诵与复习', category: '英语', duration: 30, timeRange: '08:00 - 08:30', createdAt: 1 },
+        { id: generateId('fx'), title: '高数基础章节听课与刷题', category: '高数', duration: 60, timeRange: '09:00 - 10:00', createdAt: 2 },
+        { id: generateId('fx'), title: '语文文学常识 / 古文积累', category: '语文', duration: 30, timeRange: '14:00 - 14:30', createdAt: 3 },
+        { id: generateId('fx'), title: '计算机基础知识点复习', category: '计算机', duration: 30, timeRange: '19:30 - 20:00', createdAt: 4 }
+      ],
+      fixedCompletions: {},
+      extraTasksByDate: {
+        [today]: [
+          { id: generateId('ex'), title: '整理昨天高数练习的 3 道错题', category: '高数', duration: 25, timeRange: '', completed: false, createdAt: 1 }
+        ]
+      },
+      weeklyTasksByWeek: {
+        [thisWeek]: [
+          { id: generateId('wk'), title: '完成本周 1 套高数综合练习', category: '高数', completed: false, createdAt: 1 },
+          { id: generateId('wk'), title: '复盘本周英语错题与高频生词', category: '英语', completed: false, createdAt: 2 }
+        ]
+      },
+      finalGoals: [
+        { id: generateId('fg'), title: '完成四科第一轮知识点系统梳理', category: '高数', deadline: addDays(today, 30), completed: false, createdAt: 1 },
+        { id: generateId('fg'), title: '完成近五年真题模拟并整理错题本', category: '英语', deadline: addDays(today, 60), completed: false, createdAt: 2 }
+      ],
+      timerLogsByDate: {},
+      timerState: getDefaultTimerState(),
+      templates: getDefaultTemplates(),
+      updatedAt: Date.now()
+    };
+  }
+
+  // Storage Health & Diagnostics
+  let storageAvailable = true;
+  let storageWarningEl = null;
+
+  function testLocalStorage() {
+    try {
+      const k = '__study_ls_probe__';
+      localStorage.setItem(k, '1');
+      const v = localStorage.getItem(k);
+      localStorage.removeItem(k);
+      return v === '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function showStorageWarning(msg) {
+    const banner = document.getElementById('storageWarningBanner');
+    const txt = document.getElementById('storageWarningText');
+    if (banner && txt) {
+      if (msg) txt.textContent = msg;
+      banner.classList.add('show');
+    }
+  }
+
+  function normalizeLoadedState(p, isLegacy) {
+    const base = getInitialState();
+    const subs = Array.isArray(p.subjects) && p.subjects.length
+      ? p.subjects.filter(s => s && s.name).map(s => ({ id: s.id || generateId('sub'), name: String(s.name).trim(), color: s.color || '#4f46e5' }))
+      : getDefaultSubjects();
+
+    const mapList = (arr) => Array.isArray(arr) ? arr.map(item => ({
+      ...item,
+      category: isLegacy ? migrateLegacyName(item.category) : String(item.category || subs[0].name)
+    })) : [];
+
+    const extra = {};
+    const srcExtra = p.extraTasksByDate || p.tasksByDate || {};
+    Object.keys(srcExtra).forEach(d => { extra[d] = mapList(srcExtra[d]); });
+
+    const weekly = {};
+    const srcWeekly = p.weeklyTasksByWeek || {};
+    Object.keys(srcWeekly).forEach(w => { weekly[w] = mapList(srcWeekly[w]); });
+
+    return {
+      theme: p.theme === 'dark' ? 'dark' : 'light',
+      hideShareTip: Boolean(p.hideShareTip),
+      subjects: subs,
+      fixedTasks: Array.isArray(p.fixedTasks) ? mapList(p.fixedTasks) : (isLegacy ? base.fixedTasks : []),
+      fixedCompletions: (p.fixedCompletions && typeof p.fixedCompletions === 'object') ? p.fixedCompletions : {},
+      extraTasksByDate: extra,
+      weeklyTasksByWeek: weekly,
+      finalGoals: Array.isArray(p.finalGoals) ? mapList(p.finalGoals) : [],
+      timerLogsByDate: (p.timerLogsByDate && typeof p.timerLogsByDate === 'object') ? p.timerLogsByDate : {},
+      timerState: (p.timerState && typeof p.timerState === 'object') ? Object.assign(getDefaultTimerState(), p.timerState) : getDefaultTimerState(),
+      templates: Array.isArray(p.templates) ? mapList(p.templates) : getDefaultTemplates(),
+      updatedAt: Number(p.updatedAt) || Date.now()
+    };
+  }
+
+  function safeParse(raw) {
+    try {
+      const obj = JSON.parse(raw);
+      return (obj && typeof obj === 'object') ? obj : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function loadState() {
+    storageAvailable = testLocalStorage();
+    if (!storageAvailable) {
+      showStorageWarning('⚠️ 无法访问浏览器本地存储（可能处于无痕模式、微信或内置浏览器中），退出后记录会消失！请改用系统 Chrome / Safari / Edge 打开，并及时导出备份。');
+      return getInitialState();
+    }
+
+    // Try V4 -> Snapshot -> V3 -> V2 -> V1 in order so existing records are NEVER silently dropped
+    const candidates = [
+      { key: STORAGE_KEY_V4, legacy: false },
+      { key: STORAGE_KEY_BACKUP, legacy: false },
+      { key: STORAGE_KEY_V3, legacy: false },
+      { key: STORAGE_KEY_V2, legacy: true },
+      { key: STORAGE_KEY_V1, legacy: true }
+    ];
+
+    for (const c of candidates) {
+      let raw = null;
+      try { raw = localStorage.getItem(c.key); } catch (e) { continue; }
+      if (!raw) continue;
+      const parsed = safeParse(raw);
+      if (parsed) {
+        const normalized = normalizeLoadedState(parsed, c.legacy);
+        // Ensure any custom categories found in older tasks exist in subjects list
+        const existingNames = new Set(normalized.subjects.map(s => s.name));
+        const collect = (cat) => {
+          const n = String(cat || '').trim();
+          if (n && !existingNames.has(n)) {
+            existingNames.add(n);
+            normalized.subjects.push({ id: generateId('sub'), name: n, color: SWATCH_COLORS[normalized.subjects.length % SWATCH_COLORS.length] });
+          }
+        };
+        normalized.fixedTasks.forEach(t => collect(t.category));
+        Object.values(normalized.extraTasksByDate).forEach(arr => Array.isArray(arr) && arr.forEach(t => collect(t.category)));
+        Object.values(normalized.weeklyTasksByWeek).forEach(arr => Array.isArray(arr) && arr.forEach(t => collect(t.category)));
+        normalized.finalGoals.forEach(t => collect(t.category));
+        return normalized;
+      }
+    }
+
+    // First-time visit: persist initial seed right away so it's durable immediately
+    const initial = getInitialState();
+    try {
+      localStorage.setItem(STORAGE_KEY_V4, JSON.stringify(initial));
+      localStorage.setItem(STORAGE_KEY_BACKUP, JSON.stringify(initial));
+    } catch (e) {
+      storageAvailable = false;
+      showStorageWarning('⚠️ 写入本地存储失败，退出后记录可能会丢失，建议检查浏览器存储空间或改用系统浏览器。');
+    }
+    return initial;
+  }
+
+  function saveState() {
+    state.updatedAt = Date.now();
+    try {
+      const json = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY_V4, json);
+      // Secondary snapshot copy for crash/corruption recovery
+      localStorage.setItem(STORAGE_KEY_BACKUP, json);
+      storageAvailable = true;
+      const el = document.getElementById('lastSavedText');
+      if (el) {
+        const now = new Date();
+        el.textContent = `已自动保存 ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      }
+    } catch (e) {
+      storageAvailable = false;
+      showStorageWarning('⚠️ 本地存储写入失败（空间已满或被浏览器限制），请立即点击右侧「导出备份」保存记录！');
+    }
+  }
+
+  // Request persistent storage if supported by the browser
+  function requestPersistentStorage() {
+    const statusEl = document.getElementById('persistStatusText');
+    if (navigator.storage && typeof navigator.storage.persist === 'function') {
+      navigator.storage.persist().then(granted => {
+        if (statusEl) statusEl.textContent = granted ? '持久化已保护' : '标准本地存储';
+      }).catch(() => {});
+    }
+  }
+
+  // App state
+  const state = loadState();
+  let selectedDate = getTodayStr();
+  let selectedWeekStart = getWeekStartStr(selectedDate);
+  let filterStatus = 'all';
+  let filterCategory = 'all';
+  let confirmCallback = null;
+  let timerIntervalId = null;
+  let newSubjectColor = SWATCH_COLORS[4];
+  let isFocusOpen = false;
+
+  // DOM refs
+  const els = {
+    warningExportBtn: document.getElementById('warningExportBtn'),
+    brandSubjectsSubtitle: document.getElementById('brandSubjectsSubtitle'),
+    openSubjectsModalBtn: document.getElementById('openSubjectsModalBtn'),
+    openShareModalBtn: document.getElementById('openShareModalBtn'),
+    themeToggle: document.getElementById('themeToggle'),
+    themeIcon: document.getElementById('themeIcon'),
+    prevDayBtn: document.getElementById('prevDayBtn'),
+    nextDayBtn: document.getElementById('nextDayBtn'),
+    goTodayBtn: document.getElementById('goTodayBtn'),
+    datePicker: document.getElementById('datePicker'),
+    dateMainText: document.getElementById('dateMainText'),
+    dateSubText: document.getElementById('dateSubText'),
+    statCompleted: document.getElementById('statCompleted'),
+    statPercent: document.getElementById('statPercent'),
+    statDuration: document.getElementById('statDuration'),
+    statStreak: document.getElementById('statStreak'),
+    progressHint: document.getElementById('progressHint'),
+    progressPlanSummary: document.getElementById('progressPlanSummary'),
+    progressBar: document.getElementById('progressBar'),
+    progressFill: document.getElementById('progressFill'),
+    celebrationBanner: document.getElementById('celebrationBanner'),
+    statusFilterRow: document.getElementById('statusFilterRow'),
+    categoryFilterRow: document.getElementById('categoryFilterRow'),
+    fixedCountBadge: document.getElementById('fixedCountBadge'),
+    extraCountBadge: document.getElementById('extraCountBadge'),
+    extraSectionTitle: document.getElementById('extraSectionTitle'),
+    fixedTaskList: document.getElementById('fixedTaskList'),
+    extraTaskList: document.getElementById('extraTaskList'),
+    addFixedBtn: document.getElementById('addFixedBtn'),
+    addExtraBtn: document.getElementById('addExtraBtn'),
+    copyIncompleteBtn: document.getElementById('copyIncompleteBtn'),
+    copyIncompleteLabel: document.getElementById('copyIncompleteLabel'),
+    openTemplatesBtn: document.getElementById('openTemplatesBtn'),
+    // Timer
+    timerBadge: document.getElementById('timerBadge'),
+    timerSubjectRow: document.getElementById('timerSubjectRow'),
+    timerClock: document.getElementById('timerClock'),
+    timerStatusText: document.getElementById('timerStatusText'),
+    timerProgressFill: document.getElementById('timerProgressFill'),
+    timerPresetsRow: document.getElementById('timerPresetsRow'),
+    customMinInput: document.getElementById('customMinInput'),
+    timerStartPauseBtn: document.getElementById('timerStartPauseBtn'),
+    timerSaveBtn: document.getElementById('timerSaveBtn'),
+    timerResetBtn: document.getElementById('timerResetBtn'),
+    enterFocusModeBtn: document.getElementById('enterFocusModeBtn'),
+    timerLogsTitle: document.getElementById('timerLogsTitle'),
+    timerLogsTotal: document.getElementById('timerLogsTotal'),
+    timerLogsList: document.getElementById('timerLogsList'),
+    tabTimerLiveDot: document.getElementById('tabTimerLiveDot'),
+    // Focus Overlay
+    focusOverlay: document.getElementById('focusOverlay'),
+    focusThemeToggle: document.getElementById('focusThemeToggle'),
+    focusThemeIcon: document.getElementById('focusThemeIcon'),
+    exitFocusModeBtn: document.getElementById('exitFocusModeBtn'),
+    focusSubjectBadge: document.getElementById('focusSubjectBadge'),
+    focusRingProgress: document.getElementById('focusRingProgress'),
+    focusClock: document.getElementById('focusClock'),
+    focusModeLabel: document.getElementById('focusModeLabel'),
+    focusStartPauseBtn: document.getElementById('focusStartPauseBtn'),
+    focusSaveBtn: document.getElementById('focusSaveBtn'),
+    focusResetBtn: document.getElementById('focusResetBtn'),
+    // Weekly & Final
+    weeklyCountBadge: document.getElementById('weeklyCountBadge'),
+    prevWeekBtn: document.getElementById('prevWeekBtn'),
+    nextWeekBtn: document.getElementById('nextWeekBtn'),
+    weekRangeText: document.getElementById('weekRangeText'),
+    weekLabelHint: document.getElementById('weekLabelHint'),
+    weekPercentText: document.getElementById('weekPercentText'),
+    weekProgressFill: document.getElementById('weekProgressFill'),
+    weeklyTaskList: document.getElementById('weeklyTaskList'),
+    addWeeklyBtn: document.getElementById('addWeeklyBtn'),
+    finalCountBadge: document.getElementById('finalCountBadge'),
+    finalPercentText: document.getElementById('finalPercentText'),
+    finalProgressFill: document.getElementById('finalProgressFill'),
+    finalGoalList: document.getElementById('finalGoalList'),
+    addFinalBtn: document.getElementById('addFinalBtn'),
+    // Stats & Backup
+    heatmapWeekdays: document.getElementById('heatmapWeekdays'),
+    heatmapGrid: document.getElementById('heatmapGrid'),
+    heatDetailDate: document.getElementById('heatDetailDate'),
+    heatDetailStat: document.getElementById('heatDetailStat'),
+    catBreakdown: document.getElementById('catBreakdown'),
+    exportJsonBtn: document.getElementById('exportJsonBtn'),
+    importJsonInput: document.getElementById('importJsonInput'),
+    shareTipBanner: document.getElementById('shareTipBanner'),
+    tipOpenShareBtn: document.getElementById('tipOpenShareBtn'),
+    dismissTipBtn: document.getElementById('dismissTipBtn'),
+    tabDailyCount: document.getElementById('tabDailyCount'),
+    tabGoalsCount: document.getElementById('tabGoalsCount'),
+    // Modals
+    taskModal: document.getElementById('taskModal'),
+    taskModalTitle: document.getElementById('taskModalTitle'),
+    taskForm: document.getElementById('taskForm'),
+    modalScope: document.getElementById('modalScope'),
+    editingTaskId: document.getElementById('editingTaskId'),
+    taskTitleInput: document.getElementById('taskTitleInput'),
+    taskTitleError: document.getElementById('taskTitleError'),
+    taskCategoryInput: document.getElementById('taskCategoryInput'),
+    taskDurationInput: document.getElementById('taskDurationInput'),
+    taskTimeRangeInput: document.getElementById('taskTimeRangeInput'),
+    taskDeadlineInput: document.getElementById('taskDeadlineInput'),
+    durationFieldGroup: document.getElementById('durationFieldGroup'),
+    timeRangeFieldGroup: document.getElementById('timeRangeFieldGroup'),
+    deadlineFieldGroup: document.getElementById('deadlineFieldGroup'),
+    presetCategoryTags: document.getElementById('presetCategoryTags'),
+    subjectsModal: document.getElementById('subjectsModal'),
+    subjectManagerList: document.getElementById('subjectManagerList'),
+    addSubjectForm: document.getElementById('addSubjectForm'),
+    newSubjectNameInput: document.getElementById('newSubjectNameInput'),
+    newSubjectSwatches: document.getElementById('newSubjectSwatches'),
+    shareModal: document.getElementById('shareModal'),
+    exportTemplateJsonBtn: document.getElementById('exportTemplateJsonBtn'),
+    exportBlankTemplateBtn: document.getElementById('exportBlankTemplateBtn'),
+    importTemplateInput: document.getElementById('importTemplateInput'),
+    shareMessageBox: document.getElementById('shareMessageBox'),
+    copyShareMsgBtn: document.getElementById('copyShareMsgBtn'),
+    manualCopyModal: document.getElementById('manualCopyModal'),
+    manualCopyTextarea: document.getElementById('manualCopyTextarea'),
+    templatesModal: document.getElementById('templatesModal'),
+    templateList: document.getElementById('templateList'),
+    saveTodayAsTemplateBtn: document.getElementById('saveTodayAsTemplateBtn'),
+    applyAllTemplatesBtn: document.getElementById('applyAllTemplatesBtn'),
+    confirmModal: document.getElementById('confirmModal'),
+    confirmModalTitle: document.getElementById('confirmModalTitle'),
+    confirmModalMessage: document.getElementById('confirmModalMessage'),
+    confirmActionBtn: document.getElementById('confirmActionBtn'),
+    toastContainer: document.getElementById('toastContainer'),
+    confettiCanvas: document.getElementById('confettiCanvas')
+  };
+
+  // Data accessors
+  function isFixedDone(dateStr, taskId) { return Boolean(state.fixedCompletions[dateStr] && state.fixedCompletions[dateStr][taskId]); }
+  function setFixedDone(dateStr, taskId, done) {
+    if (!state.fixedCompletions[dateStr]) state.fixedCompletions[dateStr] = {};
+    if (done) state.fixedCompletions[dateStr][taskId] = true;
+    else delete state.fixedCompletions[dateStr][taskId];
+  }
+  function getExtraTasks(dateStr) { return Array.isArray(state.extraTasksByDate[dateStr]) ? state.extraTasksByDate[dateStr] : []; }
+  function ensureExtraTasks(dateStr) { if (!Array.isArray(state.extraTasksByDate[dateStr])) state.extraTasksByDate[dateStr] = []; return state.extraTasksByDate[dateStr]; }
+  function getWeeklyTasks(ws) { return Array.isArray(state.weeklyTasksByWeek[ws]) ? state.weeklyTasksByWeek[ws] : []; }
+  function ensureWeeklyTasks(ws) { if (!Array.isArray(state.weeklyTasksByWeek[ws])) state.weeklyTasksByWeek[ws] = []; return state.weeklyTasksByWeek[ws]; }
+  function getTimerLogs(dateStr) { return Array.isArray(state.timerLogsByDate[dateStr]) ? state.timerLogsByDate[dateStr] : []; }
+  function ensureTimerLogs(dateStr) { if (!Array.isArray(state.timerLogsByDate[dateStr])) state.timerLogsByDate[dateStr] = []; return state.timerLogsByDate[dateStr]; }
+
+  function getDayStats(dateStr) {
+    const fixedTotal = state.fixedTasks.length;
+    let fixedDone = 0, completedMinutes = 0, plannedMinutes = 0;
+    for (const ft of state.fixedTasks) {
+      const dur = Math.max(0, Number(ft.duration) || 0);
+      plannedMinutes += dur;
+      if (isFixedDone(dateStr, ft.id)) { fixedDone++; completedMinutes += dur; }
+    }
+    const extras = getExtraTasks(dateStr);
+    let extraDone = 0;
+    for (const et of extras) {
+      const dur = Math.max(0, Number(et.duration) || 0);
+      plannedMinutes += dur;
+      if (et.completed) { extraDone++; completedMinutes += dur; }
+    }
+    let timerMinutes = 0;
+    for (const log of getTimerLogs(dateStr)) timerMinutes += Math.max(0, Number(log.minutes) || 0);
+    completedMinutes += timerMinutes;
+    const total = fixedTotal + extras.length;
+    const completed = fixedDone + extraDone;
+    return { fixedTotal, fixedDone, extraTotal: extras.length, extraDone, total, completed, percent: total ? Math.round((completed / total) * 100) : 0, timerMinutes, completedMinutes, plannedMinutes };
+  }
+
+  function calculateStreak() {
+    const today = getTodayStr();
+    let checkDate = today;
+    const tStats = getDayStats(today);
+    if (tStats.completed === 0 && tStats.timerMinutes === 0) checkDate = addDays(today, -1);
+    let streak = 0;
+    for (let i = 0; i < 3650; i++) {
+      const st = getDayStats(checkDate);
+      if (st.completed > 0 || st.timerMinutes > 0) { streak++; checkDate = addDays(checkDate, -1); }
+      else break;
+    }
+    return streak;
+  }
+
+  // UI Helpers
+  function showToast(msg) {
+    const el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    els.toastContainer.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.2s ease';
+      setTimeout(() => el.remove(), 220);
+    }, 2600);
+  }
+  function openModal(el) { el.classList.add('open'); }
+  function closeModal(el) { el.classList.remove('open'); }
+  function openConfirm(title, message, onConfirm) {
+    els.confirmModalTitle.textContent = title;
+    els.confirmModalMessage.textContent = message;
+    confirmCallback = onConfirm;
+    openModal(els.confirmModal);
+  }
+
+  function copyTextRobust(text, successMsg) {
+    const tryExec = () => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) showToast(successMsg || '已复制到剪切板');
+      else {
+        els.manualCopyTextarea.value = text;
+        openModal(els.manualCopyModal);
+        setTimeout(() => { els.manualCopyTextarea.focus(); els.manualCopyTextarea.select(); }, 90);
+      }
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg || '已复制到剪切板')).catch(tryExec);
+    } else tryExec();
+  }
+
+  function downloadJsonFile(obj, filename) {
+    try {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function playChime() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const now = ctx.currentTime;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        gain.gain.setValueAtTime(0.001, now + i * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + i * 0.14 + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.48);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.52);
+      });
+    } catch (e) {}
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute('data-theme', state.theme);
+    const sun = '<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>';
+    const moon = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>';
+    const svg = state.theme === 'dark' ? sun : moon;
+    els.themeIcon.innerHTML = svg;
+    els.focusThemeIcon.innerHTML = svg;
+  }
+
+  // Confetti
+  let confettiAnimId = null;
+  function launchConfetti() {
+    const canvas = els.confettiCanvas, ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const w = (canvas.width = window.innerWidth), h = (canvas.height = window.innerHeight);
+    if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+    const colors = state.subjects.map(s => s.color).concat(['#10b981', '#f59e0b']);
+    const particles = Array.from({ length: 65 }, (_, i) => ({
+      x: w * 0.5 + (Math.random() - 0.5) * 220, y: h * 0.22 + (Math.random() - 0.5) * 60,
+      vx: (Math.random() - 0.5) * 9, vy: -4 - Math.random() * 6,
+      size: 5 + Math.random() * 5, color: colors[i % colors.length],
+      rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.22, life: 1
+    }));
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      let alive = false;
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.22; p.rot += p.vrot; p.life -= 0.014;
+        if (p.life > 0 && p.y < h + 20) {
+          alive = true;
+          ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+          ctx.fillStyle = p.color; ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66); ctx.restore();
+        }
+      }
+      if (alive) confettiAnimId = requestAnimationFrame(step);
+      else { ctx.clearRect(0, 0, w, h); confettiAnimId = null; }
+    }
+    step();
+  }
+
+  // ==================== SUBJECT MANAGEMENT ====================
+  function renameSubjectGlobally(oldName, newName) {
+    state.fixedTasks.forEach(t => { if (t.category === oldName) t.category = newName; });
+    Object.values(state.extraTasksByDate).forEach(arr => Array.isArray(arr) && arr.forEach(t => { if (t.category === oldName) t.category = newName; }));
+    Object.values(state.weeklyTasksByWeek).forEach(arr => Array.isArray(arr) && arr.forEach(t => { if (t.category === oldName) t.category = newName; }));
+    state.finalGoals.forEach(t => { if (t.category === oldName) t.category = newName; });
+    state.templates.forEach(t => { if (t.category === oldName) t.category = newName; });
+    Object.values(state.timerLogsByDate).forEach(arr => Array.isArray(arr) && arr.forEach(l => { if (l.subject === oldName) l.subject = newName; }));
+    if (state.timerState.subject === oldName) state.timerState.subject = newName;
+    if (filterCategory === oldName) filterCategory = newName;
+  }
+
+  function renderSubjectManager() {
+    els.subjectManagerList.innerHTML = state.subjects.map(sub => `
+      <div class="subject-row" data-sub-id="${escapeHtml(sub.id)}">
+        <input type="color" class="subject-color-input" data-sub-action="color" value="${escapeHtml(sub.color)}" title="点击更换颜色">
+        <input type="text" class="subject-name-input" data-sub-action="name" value="${escapeHtml(sub.name)}" maxlength="12" aria-label="科目名称">
+        <button type="button" class="icon-btn btn-sm" data-sub-action="save-name">改名</button>
+        <button type="button" class="task-action-btn delete" data-sub-action="delete" title="删除科目">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+        </button>
+      </div>
+    `).join('');
+
+    els.newSubjectSwatches.innerHTML = SWATCH_COLORS.map(c =>
+      `<button type="button" class="color-swatch ${c === newSubjectColor ? 'active' : ''}" data-pick-color="${c}" style="background:${c};" aria-label="选择颜色 ${c}"></button>`
+    ).join('');
+  }
+
+  function populateTaskCategorySelect(currentVal) {
+    const names = state.subjects.map(s => s.name);
+    els.taskCategoryInput.innerHTML = names.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+    els.taskCategoryInput.value = names.includes(currentVal) ? currentVal : (names[0] || '');
+    els.presetCategoryTags.innerHTML = names.map(n => `<button type="button" class="preset-tag" data-cat="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('');
+  }
+
+  // ==================== TIMER & FULLSCREEN FOCUS ====================
+  function getTimerElapsedMs() {
+    const ts = state.timerState;
+    const base = Math.max(0, Number(ts.accumulatedMs) || 0);
+    return ts.running && ts.startedAt ? base + Math.max(0, Date.now() - Number(ts.startedAt)) : base;
+  }
+
+  function recordTimerSession(subject, elapsedMs, mode) {
+    const elapsedSec = Math.max(0, Math.round(elapsedMs / 1000));
+    const minutes = Math.max(1, Math.round(elapsedSec / 60));
+    const today = getTodayStr();
+    ensureTimerLogs(today).unshift({
+      id: generateId('tm'),
+      subject: subject || state.subjects[0].name,
+      minutes, seconds: elapsedSec, mode, createdAt: Date.now()
+    });
+    saveState();
+    return { minutes, today };
+  }
+
+  function stopTimerLoop() {
+    if (timerIntervalId !== null) { clearInterval(timerIntervalId); timerIntervalId = null; }
+  }
+
+  function resetTimerState() {
+    state.timerState.running = false;
+    state.timerState.startedAt = null;
+    state.timerState.accumulatedMs = 0;
+    stopTimerLoop();
+    saveState();
+    renderTimerUI();
+  }
+
+  function startTimerLoop() {
+    stopTimerLoop();
+    if (!state.timerState.running) return;
+    timerIntervalId = setInterval(() => {
+      const ts = state.timerState;
+      const elapsedMs = getTimerElapsedMs();
+      if (ts.mode === 'countdown') {
+        const targetMs = Math.max(1, Number(ts.countdownMinutes) || 25) * 60000;
+        if (elapsedMs >= targetMs) {
+          ts.running = false; ts.startedAt = null; ts.accumulatedMs = 0;
+          stopTimerLoop();
+          const res = recordTimerSession(ts.subject, targetMs, 'countdown');
+          playChime(); launchConfetti(); renderAll();
+          showToast(`⏱️ 倒计时结束！已将 ${res.minutes} 分钟计入今日「${ts.subject}」`);
+          return;
+        }
+      }
+      updateTimerClockOnly();
+    }, 250);
+  }
+
+  function updateTimerClockOnly() {
+    const ts = state.timerState;
+    const elapsedMs = getTimerElapsedMs();
+    let clockStr = '00:00';
+    let ratio = 0;
+
+    if (ts.mode === 'countdown') {
+      const targetMs = Math.max(1, Number(ts.countdownMinutes) || 25) * 60000;
+      clockStr = formatClock(Math.max(0, targetMs - elapsedMs));
+      ratio = Math.min(1, elapsedMs / targetMs);
+    } else {
+      clockStr = formatClock(elapsedMs);
+      ratio = (elapsedMs % 3600000) / 3600000;
+    }
+
+    els.timerClock.textContent = clockStr;
+    els.timerProgressFill.style.width = `${Math.round(ratio * 100)}%`;
+
+    // Sync fullscreen focus view
+    els.focusClock.textContent = clockStr;
+    els.focusRingProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE.toFixed(2));
+    els.focusRingProgress.style.strokeDashoffset = String((RING_CIRCUMFERENCE * (1 - ratio)).toFixed(2));
+  }
+
+  function renderTimerUI() {
+    const ts = state.timerState;
+    if (!state.subjects.some(s => s.name === ts.subject) && state.subjects.length) {
+      ts.subject = state.subjects[0].name;
+    }
+    const isDark = state.theme === 'dark';
+
+    document.querySelectorAll('[data-timer-mode]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.timerMode === ts.mode);
+    });
+
+    els.timerSubjectRow.innerHTML = state.subjects.map(sub => {
+      const pal = getCategoryStyle(sub.name);
+      const active = ts.subject === sub.name;
+      const style = active ? `background:${isDark ? pal.darkBg : pal.bg};color:${isDark ? pal.darkText : pal.text};border-color:${pal.bar};` : '';
+      return `<button type="button" class="subject-pill ${active ? 'active' : ''}" data-timer-subject="${escapeHtml(sub.name)}" style="${style}">${escapeHtml(sub.name)}</button>`;
+    }).join('');
+
+    els.timerPresetsRow.classList.toggle('hidden', ts.mode !== 'countdown');
+    els.customMinInput.value = String(ts.countdownMinutes || 25);
+    els.timerPresetsRow.querySelectorAll('[data-min]').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.min) === Number(ts.countdownMinutes));
+    });
+
+    els.tabTimerLiveDot.classList.toggle('active', ts.running);
+    const hasElapsed = getTimerElapsedMs() > 0;
+    const subPal = getCategoryStyle(ts.subject);
+
+    if (ts.running) {
+      els.timerBadge.textContent = '计时中';
+      els.timerStartPauseBtn.textContent = '暂停';
+      els.focusStartPauseBtn.textContent = '暂停';
+      els.timerStatusText.textContent = `正在专注「${ts.subject}」· ${ts.mode === 'countdown' ? '倒计时' : '正计时'}`;
+      els.focusModeLabel.textContent = `${ts.mode === 'countdown' ? '倒计时' : '正计时'} · 专注中`;
+    } else if (hasElapsed) {
+      els.timerBadge.textContent = '已暂停';
+      els.timerStartPauseBtn.textContent = '继续';
+      els.focusStartPauseBtn.textContent = '继续';
+      els.timerStatusText.textContent = `已暂停「${ts.subject}」，点击保存即可记入今日时长`;
+      els.focusModeLabel.textContent = `${ts.mode === 'countdown' ? '倒计时' : '正计时'} · 已暂停`;
+    } else {
+      els.timerBadge.textContent = '待开始';
+      els.timerStartPauseBtn.textContent = '开始';
+      els.focusStartPauseBtn.textContent = '开始';
+      els.timerStatusText.textContent = '结束或手动点「保存记录」将自动累加到今日对应科目';
+      els.focusModeLabel.textContent = `${ts.mode === 'countdown' ? '倒计时' : '正计时'} · 待开始`;
+    }
+
+    els.focusSubjectBadge.textContent = ts.subject;
+    els.focusSubjectBadge.style.background = isDark ? subPal.darkBg : subPal.bg;
+    els.focusSubjectBadge.style.color = isDark ? subPal.darkText : subPal.text;
+    els.focusRingProgress.style.stroke = subPal.bar;
+
+    updateTimerClockOnly();
+    renderTimerLogs();
+  }
+
+  function enterFocusMode() {
+    isFocusOpen = true;
+    els.focusOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    renderTimerUI();
+    // Try native Fullscreen API, silently fall back to fixed overlay on iOS/WebViews
+    try {
+      const el = document.documentElement;
+      if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    } catch (e) {}
+  }
+
+  function exitFocusMode() {
+    isFocusOpen = false;
+    els.focusOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } catch (e) {}
+  }
+
+  function toggleTimerRun() {
+    const ts = state.timerState;
+    if (ts.running) {
+      ts.accumulatedMs = getTimerElapsedMs();
+      ts.running = false;
+      ts.startedAt = null;
+      stopTimerLoop();
+    } else {
+      ts.running = true;
+      ts.startedAt = Date.now();
+      startTimerLoop();
+    }
+    saveState();
+    renderTimerUI();
+  }
+
+  function saveTimerAction() {
+    const elapsedMs = getTimerElapsedMs();
+    if (elapsedMs < 5000) { showToast('计时不足 5 秒，暂未保存记录'); return; }
+    const ts = state.timerState;
+    const res = recordTimerSession(ts.subject, elapsedMs, ts.mode);
+    resetTimerState();
+    selectedDate = res.today;
+    renderAll();
+    showToast(`✅ 已保存 ${res.minutes} 分钟到今日「${ts.subject}」`);
+  }
+
+  function renderTimerLogs() {
+    const logs = getTimerLogs(selectedDate);
+    const totalMins = logs.reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+    els.timerLogsTitle.textContent = selectedDate === getTodayStr() ? '今日计时记录' : `${formatShortMD(selectedDate)}计时记录`;
+    els.timerLogsTotal.textContent = formatDuration(totalMins);
+    if (!logs.length) {
+      els.timerLogsList.innerHTML = '<div style="font-size:12px;color:var(--text-muted);text-align:center;padding:8px 0;">暂无计时记录</div>';
+      return;
+    }
+    const isDark = state.theme === 'dark';
+    els.timerLogsList.innerHTML = logs.slice(0, 6).map(log => {
+      const pal = getCategoryStyle(log.subject);
+      const t = new Date(log.createdAt || Date.now());
+      const timeStr = `${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`;
+      return `
+        <div class="timer-log-item">
+          <div class="timer-log-left">
+            <span class="cat-tag" style="background:${isDark ? pal.darkBg : pal.bg};color:${isDark ? pal.darkText : pal.text};">${escapeHtml(log.subject)}</span>
+            <strong>${Number(log.minutes) || 1} 分钟</strong>
+            <span style="color:var(--text-muted);font-size:11.5px;">${log.mode === 'countdown' ? '倒计时' : '正计时'} · ${timeStr}</span>
+          </div>
+          <button type="button" class="task-action-btn delete" data-del-timer-log="${escapeHtml(log.id)}" title="删除" style="width:26px;height:26px;">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ==================== TASK RENDERING ====================
+  function buildTaskItemHtml({ scope, id, title, category, duration, timeRange, deadline, completed }) {
+    const isDark = state.theme === 'dark';
+    const pal = getCategoryStyle(category);
+    let deadlineHtml = '';
+    if (deadline) {
+      const left = diffDays(getTodayStr(), deadline);
+      let cls = 'deadline-tag', label = `截止 ${deadline.slice(5)}`;
+      if (!completed) {
+        if (left < 0) { cls += ' overdue'; label = `已逾期 ${Math.abs(left)} 天`; }
+        else if (left === 0) { cls += ' urgent'; label = '今天截止'; }
+        else if (left <= 7) { cls += ' urgent'; label = `剩 ${left} 天 (${deadline.slice(5)})`; }
+      }
+      deadlineHtml = `<span class="${cls}">${escapeHtml(label)}</span>`;
+    }
+    return `
+      <div class="task-item ${completed ? 'completed' : ''}" data-scope="${scope}" data-task-id="${escapeHtml(id)}">
+        <div class="task-body" data-action="toggle" role="button" tabindex="0" aria-label="${escapeHtml(title)}">
+          <h3 class="task-title">${escapeHtml(title)}</h3>
+          <div class="task-meta">
+            <span class="cat-tag" style="background:${isDark ? pal.darkBg : pal.bg};color:${isDark ? pal.darkText : pal.text};">${escapeHtml(category)}</span>
+            ${duration ? `<span class="meta-item"><svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>${Number(duration)} 分钟</span>` : ''}
+            ${timeRange ? `<span class="meta-item"><svg width="12.5" height="12.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>${escapeHtml(timeRange)}</span>` : ''}
+            ${deadlineHtml}
+          </div>
+        </div>
+        <div class="task-right">
+          <button type="button" class="task-action-btn" data-action="edit" title="编辑" aria-label="编辑">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+          </button>
+          <button type="button" class="task-action-btn delete" data-action="delete" title="删除" aria-label="删除">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>
+          </button>
+          <button type="button" class="check-btn" data-action="toggle" aria-label="${completed ? '取消完成' : '勾选完成'}" title="${completed ? '取消完成' : '点击勾选完成'}">
+            <span class="check-box-visual">
+              ${completed ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+            </span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function sortTasks(list, isDoneFn) {
+    return [...list].sort((a, b) => {
+      const da = isDoneFn(a), db = isDoneFn(b);
+      if (da !== db) return da ? 1 : -1;
+      const ta = (a.timeRange || '').trim(), tb = (b.timeRange || '').trim();
+      if (ta && tb && ta !== tb) return ta.localeCompare(tb);
+      if (ta && !tb) return -1;
+      if (!ta && tb) return 1;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+  }
+
+  function renderDateHeader() {
+    const today = getTodayStr(), d = parseDateLocal(selectedDate), weekday = WEEKDAYS[d.getDay()];
+    let relLabel = `${d.getFullYear()}年 ${weekday}`;
+    if (selectedDate === today) relLabel = `今天 · ${weekday}`;
+    else if (selectedDate === addDays(today, -1)) relLabel = `昨天 · ${weekday}`;
+    else if (selectedDate === addDays(today, 1)) relLabel = `明天 · ${weekday}`;
+    els.dateMainText.textContent = `${d.getMonth() + 1}月${d.getDate()}日`;
+    els.dateSubText.textContent = relLabel;
+    els.datePicker.value = selectedDate;
+    const isToday = selectedDate === today;
+    els.goTodayBtn.classList.toggle('is-today', isToday);
+    els.goTodayBtn.textContent = isToday ? '当前今天' : '回到今天';
+    els.goTodayBtn.disabled = isToday;
+    els.extraSectionTitle.textContent = isToday ? '今日附加任务' : `${d.getMonth() + 1}月${d.getDate()}日附加任务`;
+    els.copyIncompleteLabel.textContent = isToday ? '复制昨日未完成' : '复制未完成到今天';
+    els.brandSubjectsSubtitle.textContent = state.subjects.map(s => s.name).join(' · ');
+  }
+
+  function renderStats() {
+    const st = getDayStats(selectedDate);
+    els.statCompleted.textContent = `${st.completed} / ${st.total}`;
+    els.statPercent.textContent = `${st.percent}%`;
+    els.statDuration.textContent = formatDuration(st.completedMinutes);
+    els.statStreak.textContent = `${calculateStreak()} 天`;
+    els.progressHint.textContent = st.timerMinutes > 0
+      ? `固定 ${st.fixedDone}/${st.fixedTotal} · 附加 ${st.extraDone}/${st.extraTotal} · 计时 ${formatDuration(st.timerMinutes)}`
+      : `固定 ${st.fixedDone}/${st.fixedTotal} · 附加 ${st.extraDone}/${st.extraTotal}`;
+    els.progressPlanSummary.textContent = `计划 ${formatDuration(st.plannedMinutes)}`;
+    els.progressFill.style.width = `${st.percent}%`;
+    els.progressFill.classList.toggle('done', st.total > 0 && st.percent === 100);
+    els.progressBar.setAttribute('aria-valuenow', String(st.percent));
+    els.celebrationBanner.classList.toggle('show', st.total > 0 && st.completed === st.total);
+    els.tabDailyCount.textContent = `${st.completed}/${st.total}`;
+  }
+
+  function renderCategoryFilters() {
+    const names = state.subjects.map(s => s.name);
+    if (filterCategory !== 'all' && !names.includes(filterCategory)) filterCategory = 'all';
+    let html = '<span class="filter-label">科目</span>';
+    html += `<button type="button" class="filter-pill ${filterCategory === 'all' ? 'active' : ''}" data-category="all">全部</button>`;
+    names.forEach(cat => {
+      html += `<button type="button" class="filter-pill ${filterCategory === cat ? 'active' : ''}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+    });
+    html += `<button type="button" class="filter-pill" data-open-subjects="1" style="margin-left:auto;">+ 管理科目</button>`;
+    els.categoryFilterRow.innerHTML = html;
+  }
+
+  function matchesDailyFilter(cat, completed) {
+    if (filterStatus === 'pending' && completed) return false;
+    if (filterStatus === 'completed' && !completed) return false;
+    if (filterCategory !== 'all' && cat !== filterCategory) return false;
+    return true;
+  }
+
+  function renderFixedTasks() {
+    const st = getDayStats(selectedDate);
+    els.fixedCountBadge.textContent = `${st.fixedDone} / ${st.fixedTotal}`;
+    const filtered = state.fixedTasks.filter(t => matchesDailyFilter(t.category, isFixedDone(selectedDate, t.id)));
+    if (!filtered.length) {
+      els.fixedTaskList.innerHTML = `<div class="empty-state"><p>${state.fixedTasks.length ? '当前筛选条件下没有固定任务' : '还没有每日固定习惯，点击右上角新增'}</p></div>`;
+      return;
+    }
+    els.fixedTaskList.innerHTML = sortTasks(filtered, t => isFixedDone(selectedDate, t.id)).map(t => buildTaskItemHtml({
+      scope: 'fixed', id: t.id, title: t.title, category: t.category, duration: t.duration, timeRange: t.timeRange, completed: isFixedDone(selectedDate, t.id)
+    })).join('');
+  }
+
+  function renderExtraTasks() {
+    const st = getDayStats(selectedDate), extras = getExtraTasks(selectedDate);
+    els.extraCountBadge.textContent = `${st.extraDone} / ${st.extraTotal}`;
+    const filtered = extras.filter(t => matchesDailyFilter(t.category, Boolean(t.completed)));
+    if (!filtered.length) {
+      els.extraTaskList.innerHTML = `<div class="empty-state"><p>${extras.length ? '当前筛选条件下没有附加任务' : '这一天还没有临时附加任务'}</p></div>`;
+      return;
+    }
+    els.extraTaskList.innerHTML = sortTasks(filtered, t => Boolean(t.completed)).map(t => buildTaskItemHtml({
+      scope: 'extra', id: t.id, title: t.title, category: t.category, duration: t.duration, timeRange: t.timeRange, completed: Boolean(t.completed)
+    })).join('');
+  }
+
+  function renderWeeklyTasks() {
+    const thisWeek = getWeekStartStr(getTodayStr());
+    els.weekRangeText.textContent = `${formatShortMD(selectedWeekStart)} - ${formatShortMD(addDays(selectedWeekStart, 6))}`;
+    els.weekLabelHint.textContent = selectedWeekStart === thisWeek ? '本周进度' : (selectedWeekStart < thisWeek ? '历史周进度' : '未来周计划');
+    const list = getWeeklyTasks(selectedWeekStart);
+    const done = list.filter(t => t.completed).length;
+    const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+    els.weeklyCountBadge.textContent = `${done} / ${list.length}`;
+    els.weekPercentText.textContent = `${pct}%`;
+    els.weekProgressFill.style.width = `${pct}%`;
+    if (!list.length) {
+      els.weeklyTaskList.innerHTML = '<div class="empty-state"><p>这一周还没有设置周任务</p></div>';
+      return;
+    }
+    els.weeklyTaskList.innerHTML = sortTasks(list, t => Boolean(t.completed)).map(t => buildTaskItemHtml({
+      scope: 'weekly', id: t.id, title: t.title, category: t.category, completed: Boolean(t.completed)
+    })).join('');
+  }
+
+  function renderFinalGoals() {
+    const list = state.finalGoals;
+    const done = list.filter(t => t.completed).length;
+    const pct = list.length ? Math.round((done / list.length) * 100) : 0;
+    els.finalCountBadge.textContent = `${done} / ${list.length}`;
+    els.finalPercentText.textContent = `${pct}%`;
+    els.finalProgressFill.style.width = `${pct}%`;
+    const wList = getWeeklyTasks(selectedWeekStart);
+    els.tabGoalsCount.textContent = `${wList.filter(t => t.completed).length + done}/${wList.length + list.length}`;
+    if (!list.length) {
+      els.finalGoalList.innerHTML = '<div class="empty-state"><p>还没有设定最终任务或阶段目标</p></div>';
+      return;
+    }
+    const sorted = [...list].sort((a, b) => {
+      if (Boolean(a.completed) !== Boolean(b.completed)) return a.completed ? 1 : -1;
+      if (a.deadline && b.deadline) return a.deadline.localeCompare(b.deadline);
+      if (a.deadline && !b.deadline) return -1;
+      if (!a.deadline && b.deadline) return 1;
+      return (a.createdAt || 0) - (b.createdAt || 0);
+    });
+    els.finalGoalList.innerHTML = sorted.map(t => buildTaskItemHtml({
+      scope: 'final', id: t.id, title: t.title, category: t.category, deadline: t.deadline || '', completed: Boolean(t.completed)
+    })).join('');
+  }
+
+  function renderHeatmap() {
+    els.heatmapWeekdays.innerHTML = HEAT_WEEKDAYS.map(w => `<div class="heatmap-weekday">${w}</div>`).join('');
+    const todayStr = getTodayStr();
+    const dow = parseDateLocal(todayStr).getDay();
+    const gridEnd = addDays(todayStr, dow === 0 ? 0 : 7 - dow);
+    const gridStart = addDays(gridEnd, -34);
+    let html = '';
+    for (let i = 0; i < 35; i++) {
+      const ds = addDays(gridStart, i), d = parseDateLocal(ds), st = getDayStats(ds);
+      let level = 0;
+      if (st.completed > 0 || st.timerMinutes > 0) {
+        if (st.total > 0 && st.percent === 100) level = 4;
+        else if (st.percent >= 66 || st.timerMinutes >= 90) level = 3;
+        else if (st.percent >= 33 || st.timerMinutes >= 30) level = 2;
+        else level = 1;
+      }
+      const isFuture = ds > todayStr;
+      html += `<button type="button" class="heat-cell ${level ? 'level-' + level : ''} ${ds === selectedDate ? 'is-selected' : ''} ${ds === todayStr ? 'is-today' : ''}" data-date="${ds}" title="${ds}: 完成 ${st.completed}/${st.total}，累计 ${formatDuration(st.completedMinutes)}" style="${isFuture && st.total === 0 ? 'opacity:0.45;' : ''}">${d.getDate()}</button>`;
+    }
+    els.heatmapGrid.innerHTML = html;
+    const sel = getDayStats(selectedDate);
+    els.heatDetailDate.textContent = selectedDate;
+    els.heatDetailStat.textContent = (sel.total === 0 && sel.timerMinutes === 0) ? '无任务或计时' : `完成 ${sel.completed}/${sel.total} · ${formatDuration(sel.completedMinutes)}`;
+  }
+
+  function renderCategoryBreakdown() {
+    const isDark = state.theme === 'dark';
+    const map = {};
+    state.subjects.forEach(s => { map[s.name] = { planned: 0, completed: 0, timer: 0 }; });
+    let totalCompletedMin = 0;
+    const addTask = (cat, dur, done) => {
+      const c = String(cat || state.subjects[0].name).trim();
+      const m = Math.max(0, Number(dur) || 0);
+      if (!map[c]) map[c] = { planned: 0, completed: 0, timer: 0 };
+      map[c].planned += m;
+      if (done) { map[c].completed += m; totalCompletedMin += m; }
+    };
+    state.fixedTasks.forEach(t => addTask(t.category, t.duration, isFixedDone(selectedDate, t.id)));
+    getExtraTasks(selectedDate).forEach(t => addTask(t.category, t.duration, Boolean(t.completed)));
+    getTimerLogs(selectedDate).forEach(l => {
+      const c = String(l.subject || state.subjects[0].name).trim();
+      const m = Math.max(0, Number(l.minutes) || 0);
+      if (!map[c]) map[c] = { planned: 0, completed: 0, timer: 0 };
+      map[c].timer += m; map[c].completed += m; totalCompletedMin += m;
+    });
+
+    const keys = Object.keys(map);
+    const denom = Math.max(totalCompletedMin, Object.values(map).reduce((s, v) => s + v.planned, 0), 1);
+    els.catBreakdown.innerHTML = keys.map(cat => {
+      const val = map[cat], pal = getCategoryStyle(cat);
+      const barPct = val.completed > 0 ? Math.min(100, Math.round((val.completed / denom) * 100)) : 0;
+      const sharePct = totalCompletedMin > 0 ? Math.round((val.completed / totalCompletedMin) * 100) : 0;
+      const detail = val.timer > 0 ? `已学 ${formatDuration(val.completed)}（含计时 ${val.timer} 分）` : `已学 ${formatDuration(val.completed)} / 计划 ${formatDuration(val.planned)}`;
+      return `
+        <div class="cat-bar-row">
+          <div class="cat-bar-meta">
+            <span class="cat-bar-meta-left">
+              <span class="cat-tag" style="background:${isDark ? pal.darkBg : pal.bg};color:${isDark ? pal.darkText : pal.text};">${escapeHtml(cat)}</span>
+              <span>${detail}</span>
+            </span>
+            <strong style="font-variant-numeric:tabular-nums;">${sharePct}%</strong>
+          </div>
+          <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${barPct}%;background:${pal.bar};"></div></div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderTemplates() {
+    if (!state.templates.length) {
+      els.templateList.innerHTML = '<p style="font-size:13px;color:var(--text-muted);text-align:center;margin:16px 0;">暂无常用附加计划</p>';
+      return;
+    }
+    els.templateList.innerHTML = state.templates.map(tpl => `
+      <div class="template-item">
+        <div class="template-info">
+          <div class="template-title">${escapeHtml(tpl.title)}</div>
+          <div class="template-sub">${escapeHtml(tpl.category)} · ${Number(tpl.duration) || 30} 分钟${tpl.timeRange ? ' · ' + escapeHtml(tpl.timeRange) : ''}</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-shrink:0;">
+          <button type="button" class="chip-btn" data-tpl-add="${escapeHtml(tpl.id)}">+ 加入当日</button>
+          <button type="button" class="task-action-btn delete" data-tpl-del="${escapeHtml(tpl.id)}" title="移除">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderShareTip() { els.shareTipBanner.classList.toggle('hidden', Boolean(state.hideShareTip)); }
+
+  function renderAll() {
+    applyTheme();
+    renderDateHeader();
+    renderStats();
+    renderCategoryFilters();
+    renderFixedTasks();
+    renderExtraTasks();
+    renderTimerUI();
+    renderWeeklyTasks();
+    renderFinalGoals();
+    renderHeatmap();
+    renderCategoryBreakdown();
+    renderShareTip();
+  }
+
+  // ==================== TASK MODAL (Bug #1 FIXED!) ====================
+  function openTaskModal(scope, item) {
+    els.modalScope.value = scope;
+    els.editingTaskId.value = item ? item.id : '';
+    els.taskTitleError.classList.remove('show');
+    const titles = {
+      fixed: item ? '编辑每日固定任务' : '新增每日固定任务',
+      extra: item ? '编辑每日附加任务' : '添加每日附加任务',
+      weekly: item ? '编辑周任务' : '添加周任务',
+      final: item ? '编辑最终任务 / 阶段目标' : '添加最终任务 / 阶段目标'
+    };
+    els.taskModalTitle.textContent = titles[scope] || '添加任务';
+    const hasDuration = scope === 'fixed' || scope === 'extra';
+    els.durationFieldGroup.classList.toggle('hidden', !hasDuration);
+    els.timeRangeFieldGroup.classList.toggle('hidden', !hasDuration);
+    els.deadlineFieldGroup.classList.toggle('hidden', scope !== 'final');
+
+    // Disable hidden fields so they never interfere with form submission
+    els.taskDurationInput.disabled = !hasDuration;
+    els.taskTimeRangeInput.disabled = !hasDuration;
+    els.taskDeadlineInput.disabled = scope !== 'final';
+
+    const defaultCat = item ? item.category : (filterCategory !== 'all' ? filterCategory : state.subjects[0].name);
+    populateTaskCategorySelect(defaultCat);
+    els.taskTitleInput.value = item ? item.title : '';
+    els.taskDurationInput.value = item ? (Number(item.duration) || 30) : 30;
+    els.taskTimeRangeInput.value = item ? (item.timeRange || '') : '';
+    els.taskDeadlineInput.value = (item && item.deadline) ? item.deadline : '';
+    openModal(els.taskModal);
+    setTimeout(() => els.taskTitleInput.focus(), 80);
+  }
+
+  function handleTaskFormSubmit(e) {
+    if (e) e.preventDefault();
+    const scope = els.modalScope.value;
+    const editId = els.editingTaskId.value;
+    const title = els.taskTitleInput.value.trim();
+
+    if (!title) {
+      els.taskTitleError.classList.add('show');
+      els.taskTitleInput.focus();
+      showToast('请先填写标题再保存');
+      return;
+    }
+    els.taskTitleError.classList.remove('show');
+
+    const category = els.taskCategoryInput.value || state.subjects[0].name;
+    const rawDur = parseInt(els.taskDurationInput.value, 10);
+    const duration = Math.max(1, Math.min(600, isNaN(rawDur) ? 30 : rawDur));
+    const timeRange = els.taskTimeRangeInput.value.trim();
+    const deadline = els.taskDeadlineInput.value.trim();
+
+    if (scope === 'fixed') {
+      if (editId) { const t = state.fixedTasks.find(x => x.id === editId); if (t) Object.assign(t, { title, category, duration, timeRange }); }
+      else state.fixedTasks.push({ id: generateId('fx'), title, category, duration, timeRange, createdAt: Date.now() });
+      showToast(editId ? '固定任务已更新' : '已新增每日固定任务');
+    } else if (scope === 'extra') {
+      const list = ensureExtraTasks(selectedDate);
+      if (editId) { const t = list.find(x => x.id === editId); if (t) Object.assign(t, { title, category, duration, timeRange }); }
+      else list.push({ id: generateId('ex'), title, category, duration, timeRange, completed: false, createdAt: Date.now() });
+      showToast(editId ? '附加任务已更新' : '已添加每日附加任务');
+    } else if (scope === 'weekly') {
+      const list = ensureWeeklyTasks(selectedWeekStart);
+      if (editId) { const t = list.find(x => x.id === editId); if (t) Object.assign(t, { title, category }); }
+      else list.push({ id: generateId('wk'), title, category, completed: false, createdAt: Date.now() });
+      showToast(editId ? '周任务已更新' : '已添加周任务');
+    } else if (scope === 'final') {
+      if (editId) { const t = state.finalGoals.find(x => x.id === editId); if (t) Object.assign(t, { title, category, deadline }); }
+      else state.finalGoals.push({ id: generateId('fg'), title, category, deadline, completed: false, createdAt: Date.now() });
+      showToast(editId ? '目标已更新' : '已添加阶段目标');
+    }
+
+    saveState();
+    closeModal(els.taskModal);
+    renderAll();
+  }
+
+  function handleTaskAction(scope, id, action) {
+    if (scope === 'fixed') {
+      const task = state.fixedTasks.find(t => t.id === id);
+      if (!task) return;
+      if (action === 'toggle') {
+        const prev = getDayStats(selectedDate);
+        setFixedDone(selectedDate, id, !isFixedDone(selectedDate, id));
+        saveState(); renderAll();
+        const next = getDayStats(selectedDate);
+        if (next.total > 0 && next.completed === next.total && prev.completed < prev.total) { launchConfetti(); showToast('🎉 当日全部计划已完成，干得漂亮！'); }
+      } else if (action === 'edit') openTaskModal('fixed', task);
+      else if (action === 'delete') {
+        openConfirm('删除固定任务', `确定删除每日固定任务「${task.title}」吗？所有日期中该固定项都将移除。`, () => {
+          state.fixedTasks = state.fixedTasks.filter(t => t.id !== id);
+          Object.keys(state.fixedCompletions).forEach(d => { delete state.fixedCompletions[d][id]; });
+          saveState(); renderAll(); showToast('已删除固定任务');
+        });
+      }
+    } else if (scope === 'extra') {
+      const list = getExtraTasks(selectedDate), task = list.find(t => t.id === id);
+      if (!task) return;
+      if (action === 'toggle') {
+        const prev = getDayStats(selectedDate);
+        task.completed = !task.completed; task.completedAt = task.completed ? Date.now() : null;
+        saveState(); renderAll();
+        const next = getDayStats(selectedDate);
+        if (task.completed && next.total > 0 && next.completed === next.total && prev.completed < prev.total) { launchConfetti(); showToast('🎉 当日全部计划已完成，干得漂亮！'); }
+      } else if (action === 'edit') openTaskModal('extra', task);
+      else if (action === 'delete') {
+        openConfirm('删除附加任务', `确定删除「${task.title}」吗？`, () => {
+          state.extraTasksByDate[selectedDate] = list.filter(t => t.id !== id);
+          saveState(); renderAll(); showToast('已删除附加任务');
+        });
+      }
+    } else if (scope === 'weekly') {
+      const list = getWeeklyTasks(selectedWeekStart), task = list.find(t => t.id === id);
+      if (!task) return;
+      if (action === 'toggle') {
+        task.completed = !task.completed; task.completedAt = task.completed ? Date.now() : null;
+        saveState(); renderWeeklyTasks(); renderFinalGoals();
+        if (task.completed && list.every(t => t.completed)) { launchConfetti(); showToast('🎉 本周任务已全部达成！'); }
+      } else if (action === 'edit') openTaskModal('weekly', task);
+      else if (action === 'delete') {
+        openConfirm('删除周任务', `确定删除周任务「${task.title}」吗？`, () => {
+          state.weeklyTasksByWeek[selectedWeekStart] = list.filter(t => t.id !== id);
+          saveState(); renderWeeklyTasks(); renderFinalGoals(); showToast('已删除周任务');
+        });
+      }
+    } else if (scope === 'final') {
+      const task = state.finalGoals.find(t => t.id === id);
+      if (!task) return;
+      if (action === 'toggle') {
+        task.completed = !task.completed; task.completedAt = task.completed ? Date.now() : null;
+        saveState(); renderFinalGoals();
+        if (task.completed) { launchConfetti(); showToast('🏆 阶段目标已达成，太棒了！'); }
+      } else if (action === 'edit') openTaskModal('final', task);
+      else if (action === 'delete') {
+        openConfirm('删除目标', `确定删除最终目标「${task.title}」吗？`, () => {
+          state.finalGoals = state.finalGoals.filter(t => t.id !== id);
+          saveState(); renderFinalGoals(); showToast('已删除目标');
+        });
+      }
+    }
+  }
+
+  // ==================== EVENT LISTENERS ====================
+  document.querySelectorAll('[data-mobile-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-mobile-tab]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.body.setAttribute('data-mobile-view', btn.dataset.mobileTab);
+    });
+  });
+
+  const toggleTheme = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); renderAll(); };
+  els.themeToggle.addEventListener('click', toggleTheme);
+  els.focusThemeToggle.addEventListener('click', toggleTheme);
+
+  els.openSubjectsModalBtn.addEventListener('click', () => { renderSubjectManager(); openModal(els.subjectsModal); });
+  els.openShareModalBtn.addEventListener('click', () => openModal(els.shareModal));
+  els.tipOpenShareBtn.addEventListener('click', () => openModal(els.shareModal));
+  els.dismissTipBtn.addEventListener('click', () => { state.hideShareTip = true; saveState(); renderShareTip(); });
+
+  els.prevDayBtn.addEventListener('click', () => { selectedDate = addDays(selectedDate, -1); renderAll(); });
+  els.nextDayBtn.addEventListener('click', () => { selectedDate = addDays(selectedDate, 1); renderAll(); });
+  els.goTodayBtn.addEventListener('click', () => { selectedDate = getTodayStr(); renderAll(); });
+  els.datePicker.addEventListener('change', (e) => { if (e.target.value) { selectedDate = e.target.value; renderAll(); } });
+  els.prevWeekBtn.addEventListener('click', () => { selectedWeekStart = addDays(selectedWeekStart, -7); renderWeeklyTasks(); renderFinalGoals(); });
+  els.nextWeekBtn.addEventListener('click', () => { selectedWeekStart = addDays(selectedWeekStart, 7); renderWeeklyTasks(); renderFinalGoals(); });
+
+  // Timer & Focus Overlay Events
+  document.querySelectorAll('[data-timer-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.timerState.mode === btn.dataset.timerMode) return;
+      state.timerState.mode = btn.dataset.timerMode;
+      state.timerState.running = false; state.timerState.startedAt = null; state.timerState.accumulatedMs = 0;
+      stopTimerLoop(); saveState(); renderTimerUI();
+    });
+  });
+  els.timerSubjectRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-timer-subject]');
+    if (!btn) return;
+    state.timerState.subject = btn.dataset.timerSubject;
+    saveState(); renderTimerUI();
+  });
+  els.timerPresetsRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-min]');
+    if (!btn) return;
+    state.timerState.countdownMinutes = Number(btn.dataset.min);
+    if (!state.timerState.running) state.timerState.accumulatedMs = 0;
+    saveState(); renderTimerUI();
+  });
+  els.customMinInput.addEventListener('change', (e) => {
+    state.timerState.countdownMinutes = Math.max(1, Math.min(240, parseInt(e.target.value, 10) || 25));
+    if (!state.timerState.running) state.timerState.accumulatedMs = 0;
+    saveState(); renderTimerUI();
+  });
+
+  els.timerStartPauseBtn.addEventListener('click', toggleTimerRun);
+  els.focusStartPauseBtn.addEventListener('click', toggleTimerRun);
+  els.timerSaveBtn.addEventListener('click', saveTimerAction);
+  els.focusSaveBtn.addEventListener('click', saveTimerAction);
+  els.timerResetBtn.addEventListener('click', () => { resetTimerState(); showToast('计时器已重置'); });
+  els.focusResetBtn.addEventListener('click', () => { resetTimerState(); showToast('计时器已重置'); });
+  els.enterFocusModeBtn.addEventListener('click', enterFocusMode);
+  els.exitFocusModeBtn.addEventListener('click', exitFocusMode);
+
+  // Sync exit if user presses ESC in native fullscreen
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement && isFocusOpen) {
+      // User exited native fullscreen, keep overlay crisp or close it cleanly
+    }
+  });
+
+  els.timerLogsList.addEventListener('click', (e) => {
+    const delBtn = e.target.closest('[data-del-timer-log]');
+    if (!delBtn) return;
+    state.timerLogsByDate[selectedDate] = getTimerLogs(selectedDate).filter(l => l.id !== delBtn.dataset.delTimerLog);
+    saveState(); renderAll(); showToast('已删除该条计时记录');
+  });
+
+  // Task Modals
+  els.addFixedBtn.addEventListener('click', () => openTaskModal('fixed'));
+  els.addExtraBtn.addEventListener('click', () => openTaskModal('extra'));
+  els.addWeeklyBtn.addEventListener('click', () => openTaskModal('weekly'));
+  els.addFinalBtn.addEventListener('click', () => openTaskModal('final'));
+  els.taskForm.addEventListener('submit', handleTaskFormSubmit);
+  els.taskTitleInput.addEventListener('input', () => els.taskTitleError.classList.remove('show'));
+  els.presetCategoryTags.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cat]');
+    if (btn) els.taskCategoryInput.value = btn.dataset.cat;
+  });
+
+  [els.fixedTaskList, els.extraTaskList, els.weeklyTaskList, els.finalGoalList].forEach(c => {
+    c.addEventListener('click', (e) => {
+      const item = e.target.closest('.task-item');
+      if (!item) return;
+      const actionEl = e.target.closest('[data-action]');
+      if (!actionEl) return;
+      handleTaskAction(item.dataset.scope, item.dataset.taskId, actionEl.dataset.action);
+    });
+  });
+
+  // Filters
+  els.statusFilterRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-status]');
+    if (!btn) return;
+    filterStatus = btn.dataset.status;
+    els.statusFilterRow.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+    renderFixedTasks(); renderExtraTasks();
+  });
+  els.categoryFilterRow.addEventListener('click', (e) => {
+    if (e.target.closest('[data-open-subjects]')) { renderSubjectManager(); openModal(els.subjectsModal); return; }
+    const btn = e.target.closest('[data-category]');
+    if (!btn) return;
+    filterCategory = btn.dataset.category;
+    renderCategoryFilters(); renderFixedTasks(); renderExtraTasks();
+  });
+
+  // Subject Manager Events
+  els.subjectManagerList.addEventListener('change', (e) => {
+    const input = e.target.closest('[data-sub-action="color"]');
+    if (!input) return;
+    const row = input.closest('[data-sub-id]');
+    const sub = state.subjects.find(s => s.id === row.dataset.subId);
+    if (!sub) return;
+    sub.color = input.value;
+    saveState(); renderAll();
+  });
+  els.subjectManagerList.addEventListener('click', (e) => {
+    const row = e.target.closest('[data-sub-id]');
+    if (!row) return;
+    const sub = state.subjects.find(s => s.id === row.dataset.subId);
+    if (!sub) return;
+    const btn = e.target.closest('[data-sub-action]');
+    if (!btn) return;
+
+    if (btn.dataset.subAction === 'save-name') {
+      const nameInput = row.querySelector('[data-sub-action="name"]');
+      const nextName = (nameInput.value || '').trim();
+      if (!nextName) { showToast('科目名称不能为空'); nameInput.value = sub.name; return; }
+      if (nextName !== sub.name && state.subjects.some(s => s.name === nextName)) { showToast('已存在同名科目'); return; }
+      const oldName = sub.name;
+      sub.name = nextName;
+      renameSubjectGlobally(oldName, nextName);
+      saveState(); renderSubjectManager(); renderAll();
+      showToast(`已将「${oldName}」重命名为「${nextName}」`);
+    } else if (btn.dataset.subAction === 'delete') {
+      if (state.subjects.length <= 1) { showToast('至少需要保留一个科目'); return; }
+      const fallback = state.subjects.find(s => s.id !== sub.id).name;
+      openConfirm('删除科目', `确定删除「${sub.name}」吗？若已有任务或计时记录使用该科目，将自动归并到「${fallback}」。`, () => {
+        renameSubjectGlobally(sub.name, fallback);
+        state.subjects = state.subjects.filter(s => s.id !== sub.id);
+        saveState(); renderSubjectManager(); renderAll();
+        showToast(`已删除「${sub.name}」并归并关联记录`);
+      });
+    }
+  });
+  els.newSubjectSwatches.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pick-color]');
+    if (!btn) return;
+    newSubjectColor = btn.dataset.pickColor;
+    els.newSubjectSwatches.querySelectorAll('.color-swatch').forEach(b => b.classList.toggle('active', b === btn));
+  });
+  els.addSubjectForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = els.newSubjectNameInput.value.trim();
+    if (!name) { showToast('请输入新科目名称'); return; }
+    if (state.subjects.some(s => s.name === name)) { showToast('该科目已存在'); return; }
+    state.subjects.push({ id: generateId('sub'), name, color: newSubjectColor });
+    els.newSubjectNameInput.value = '';
+    saveState(); renderSubjectManager(); renderAll();
+    showToast(`已新增科目「${name}」`);
+  });
+
+  // Copy incomplete extra tasks
+  els.copyIncompleteBtn.addEventListener('click', () => {
+    const today = getTodayStr();
+    const srcDate = selectedDate === today ? addDays(today, -1) : selectedDate;
+    const incomplete = getExtraTasks(srcDate).filter(t => !t.completed);
+    if (!incomplete.length) { showToast(selectedDate === today ? '昨天没有未完成的附加任务' : '当前日期没有未完成的附加任务'); return; }
+    const todayList = ensureExtraTasks(today);
+    const titles = new Set(todayList.map(t => t.title.trim()));
+    let added = 0;
+    incomplete.forEach(t => {
+      if (!titles.has(t.title.trim())) {
+        todayList.push({ id: generateId('ex'), title: t.title, category: t.category, duration: Number(t.duration) || 30, timeRange: t.timeRange || '', completed: false, createdAt: Date.now() + added });
+        titles.add(t.title.trim()); added++;
+      }
+    });
+    if (!added) { showToast('这些任务今天已经存在了'); return; }
+    selectedDate = today; saveState(); renderAll(); showToast(`已复制 ${added} 项附加任务到今天`);
+  });
+
+  // Templates Modal
+  els.openTemplatesBtn.addEventListener('click', () => { renderTemplates(); openModal(els.templatesModal); });
+  els.templateList.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-tpl-add]');
+    if (addBtn) {
+      const tpl = state.templates.find(t => t.id === addBtn.dataset.tplAdd);
+      if (!tpl) return;
+      ensureExtraTasks(selectedDate).push({ id: generateId('ex'), title: tpl.title, category: tpl.category, duration: Number(tpl.duration) || 30, timeRange: tpl.timeRange || '', completed: false, createdAt: Date.now() });
+      saveState(); renderAll(); showToast(`已将「${tpl.title}」加入附加任务`); return;
+    }
+    const delBtn = e.target.closest('[data-tpl-del]');
+    if (delBtn) {
+      state.templates = state.templates.filter(t => t.id !== delBtn.dataset.tplDel);
+      saveState(); renderTemplates(); showToast('已移除常用模板');
+    }
+  });
+  els.saveTodayAsTemplateBtn.addEventListener('click', () => {
+    const src = getExtraTasks(selectedDate).filter(t => !t.completed);
+    if (!src.length) { showToast('当前没有未完成的附加任务'); return; }
+    const existing = new Set(state.templates.map(t => t.title.trim()));
+    let added = 0;
+    src.forEach(t => {
+      if (!existing.has(t.title.trim())) {
+        state.templates.push({ id: generateId('tpl'), title: t.title, category: t.category, duration: Number(t.duration) || 30, timeRange: t.timeRange || '' });
+        existing.add(t.title.trim()); added++;
+      }
+    });
+    saveState(); renderTemplates(); showToast(added ? `已新增 ${added} 项常用计划` : '这些任务已在常用计划中');
+  });
+  els.applyAllTemplatesBtn.addEventListener('click', () => {
+    if (!state.templates.length) { showToast('暂无常用计划'); return; }
+    const today = getTodayStr(), list = ensureExtraTasks(today);
+    const existing = new Set(list.map(t => t.title.trim()));
+    let added = 0;
+    state.templates.forEach(tpl => {
+      if (!existing.has(tpl.title.trim())) {
+        list.push({ id: generateId('ex'), title: tpl.title, category: tpl.category, duration: Number(tpl.duration) || 30, timeRange: tpl.timeRange || '', completed: false, createdAt: Date.now() + added });
+        existing.add(tpl.title.trim()); added++;
+      }
+    });
+    selectedDate = today; saveState(); closeModal(els.templatesModal); renderAll();
+    showToast(added ? `已将 ${added} 项常用计划加入今天` : '常用计划今天都已存在');
+  });
+
+  // Heatmap
+  els.heatmapGrid.addEventListener('click', (e) => {
+    const cell = e.target.closest('[data-date]');
+    if (!cell) return;
+    selectedDate = cell.dataset.date; renderAll();
+  });
+
+  // Share & Template Export/Import
+  els.exportTemplateJsonBtn.addEventListener('click', () => {
+    const payload = {
+      app: 'study-checkin-template', version: 4, exportedAt: new Date().toISOString(),
+      subjects: state.subjects,
+      fixedTasks: state.fixedTasks.map(({ title, category, duration, timeRange }) => ({ title, category, duration, timeRange })),
+      weeklyTasks: getWeeklyTasks(selectedWeekStart).map(({ title, category }) => ({ title, category })),
+      finalGoals: state.finalGoals.map(({ title, category, deadline }) => ({ title, category, deadline: deadline || '' })),
+      templates: state.templates.map(({ title, category, duration, timeRange }) => ({ title, category, duration, timeRange }))
+    };
+    showToast(downloadJsonFile(payload, `学习计划模板_${getTodayStr()}.json`) ? '已下载当前计划模板文件（.json）' : '下载失败，请重试');
+  });
+  els.exportBlankTemplateBtn.addEventListener('click', () => {
+    const payload = { app: 'study-checkin-template', version: 4, exportedAt: new Date().toISOString(), subjects: state.subjects, fixedTasks: [], weeklyTasks: [], finalGoals: [], templates: [] };
+    showToast(downloadJsonFile(payload, '空白学习计划模板.json') ? '已下载空白模板文件（.json）' : '下载失败，请重试');
+  });
+  els.importTemplateInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const data = safeParse(String(reader.result || ''));
+      if (!data || data.app !== 'study-checkin-template') { showToast('请选择「下载模板 (.json)」生成的文件'); return; }
+      openConfirm('导入任务模板', '将用模板中的科目与计划框架替换当前框架（保留历史打卡记录），确定继续吗？', () => {
+        if (Array.isArray(data.subjects) && data.subjects.length) state.subjects = data.subjects;
+        state.fixedTasks = Array.isArray(data.fixedTasks) ? data.fixedTasks.map((t, i) => ({ id: generateId('fx'), title: String(t.title || '未命名任务'), category: String(t.category || state.subjects[0].name), duration: Math.max(1, Number(t.duration) || 30), timeRange: String(t.timeRange || ''), createdAt: Date.now() + i })) : [];
+        const wk = getWeekStartStr(getTodayStr());
+        state.weeklyTasksByWeek[wk] = Array.isArray(data.weeklyTasks) ? data.weeklyTasks.map((t, i) => ({ id: generateId('wk'), title: String(t.title || '未命名周任务'), category: String(t.category || state.subjects[0].name), completed: false, createdAt: Date.now() + i })) : [];
+        state.finalGoals = Array.isArray(data.finalGoals) ? data.finalGoals.map((t, i) => ({ id: generateId('fg'), title: String(t.title || '未命名目标'), category: String(t.category || state.subjects[0].name), deadline: String(t.deadline || ''), completed: false, createdAt: Date.now() + i })) : [];
+        if (Array.isArray(data.templates)) state.templates = data.templates.map(t => ({ id: generateId('tpl'), title: String(t.title || '未命名计划'), category: String(t.category || state.subjects[0].name), duration: Math.max(1, Number(t.duration) || 30), timeRange: String(t.timeRange || '') }));
+        selectedWeekStart = wk; saveState(); closeModal(els.shareModal); renderAll(); showToast('模板导入成功');
+      });
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+  els.copyShareMsgBtn.addEventListener('click', () => copyTextRobust(els.shareMessageBox.value, '已复制到剪切板'));
+
+  // Full Personal Backup Export/Import
+  const exportFullBackup = () => {
+    const payload = { app: 'study-checkin-backup', version: 4, exportedAt: new Date().toISOString(), ...state };
+    showToast(downloadJsonFile(payload, `学习打卡完整备份_${getTodayStr()}.json`) ? '已下载完整备份文件（.json）' : '下载失败，请重试');
+  };
+  els.exportJsonBtn.addEventListener('click', exportFullBackup);
+  els.warningExportBtn.addEventListener('click', exportFullBackup);
+
+  els.importJsonInput.addEventListener('change', (e) => {
+    const file = e.target.files && e.target.files[0]; e.target.value = '';
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const data = safeParse(String(reader.result || ''));
+      if (!data || (!Array.isArray(data.fixedTasks) && !data.tasksByDate)) {
+        showToast('JSON 格式不正确，请选择本应用导出的备份文件'); return;
+      }
+      openConfirm('导入个人完整备份', '导入将会覆盖当前所有学习计划、科目、打卡记录和计时历史，确定继续吗？', () => {
+        const next = normalizeLoadedState(data, !data.subjects);
+        Object.assign(state, next);
+        saveState(); renderAll(); showToast('个人备份导入成功');
+      });
+    };
+    reader.readAsText(file, 'utf-8');
+  });
+
+  // Confirm & Close Modals
+  els.confirmActionBtn.addEventListener('click', () => {
+    const cb = confirmCallback; confirmCallback = null;
+    closeModal(els.confirmModal);
+    if (typeof cb === 'function') cb();
+  });
+  document.addEventListener('click', (e) => {
+    const closeBtn = e.target.closest('[data-close-modal]');
+    if (closeBtn) { const m = document.getElementById(closeBtn.dataset.closeModal); if (m) closeModal(m); return; }
+    if (e.target.classList.contains('modal-backdrop')) closeModal(e.target);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const openModals = document.querySelectorAll('.modal-backdrop.open');
+      if (openModals.length) openModals.forEach(m => closeModal(m));
+      else if (isFocusOpen) exitFocusMode();
+    }
+  });
+
+  // Force-flush state on hide/unload/close so records are NEVER lost!
+  const flushSave = () => { saveState(); };
+  window.addEventListener('pagehide', flushSave);
+  window.addEventListener('beforeunload', flushSave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushSave();
+    else renderAll();
+  });
+
+  // Sync changes across multiple tabs
+  window.addEventListener('storage', (e) => {
+    if (e.key === STORAGE_KEY_V4 && e.newValue) {
+      const parsed = safeParse(e.newValue);
+      if (parsed && (Number(parsed.updatedAt) || 0) > (Number(state.updatedAt) || 0)) {
+        Object.assign(state, normalizeLoadedState(parsed, false));
+        renderAll();
+      }
+    }
+  });
+
+  if (state.timerState.running) startTimerLoop();
+  requestPersistentStorage();
+  renderAll();
+})();
+</script>
+</body>
+</html>
